@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+
+# Ambiente e segredos — NUNCA commitar
+backend/.env
+.env
+*.swp
+
+# Plataforma / builds locais
+.emergent/
+.screenshots/
+test-results/
+playwright-report/

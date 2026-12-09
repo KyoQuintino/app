@@ -1,0 +1,175 @@
+{
+  "theme": "light",
+  "app_name": "E-book para toda família",
+  "language": "pt-BR",
+  "locale_conventions": {
+    "currency": "BRL (R$)",
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1.234,56",
+    "mobile_first": true
+  },
+  "typography": {
+    "font_heading": "'Lora Variable', serif",
+    "font_body": "'DM Sans Variable', sans-serif",
+    "font_mono": "'JetBrains Mono Variable', monospace",
+    "scale_px": {
+      "display": 52,
+      "h1": 42,
+      "h2": 32,
+      "h3": 24,
+      "body": 16,
+      "caption": 14
+    },
+    "pairing_philosophy": "Refined editorial literary warmth. Lora serif provides timeless storytelling trust, while DM Sans delivers clean modern legibility for e-commerce and mobile screens."
+  },
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#FAF7F2",
+        "on_bg": "#1C1917",
+        "on_bg_muted": "#57534E",
+        "roles": {
+          "link": "#1D4ED8",
+          "error": "#DC2626",
+          "success": "#15803D"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#1C1917",
+        "on_bg_muted": "#57534E",
+        "roles": {
+          "link": "#1D4ED8",
+          "error": "#DC2626",
+          "success": "#15803D"
+        }
+      },
+      {
+        "name": "warm_sand",
+        "kind": "solid",
+        "bg": "#F5EFE6",
+        "on_bg": "#1C1917",
+        "on_bg_muted": "#57534E"
+      },
+      {
+        "name": "inverse",
+        "kind": "solid",
+        "bg": "#1C1917",
+        "on_bg": "#FAF7F2",
+        "on_bg_muted": "#D6D3D1",
+        "roles": {
+          "link": "#93C5FD",
+          "error": "#FCA5A5",
+          "success": "#86EFAC"
+        }
+      },
+      {
+        "name": "hero",
+        "kind": "image",
+        "contrast_against": "#1C1917",
+        "guarantee": "scrim: linear-gradient(180deg, rgba(28,25,23,0.75) 0%, rgba(28,25,23,0.85) 100%)",
+        "on_bg": "#FAF7F2",
+        "on_bg_muted": "#D6D3D1",
+        "roles": {
+          "link": "#93C5FD",
+          "error": "#FCA5A5",
+          "success": "#86EFAC"
+        }
+      },
+      {
+        "name": "ai_widget",
+        "kind": "glass",
+        "contrast_against": "#1C1917",
+        "guarantee": "backdrop-blur-xl bg-white/95 border border-stone-200/80 shadow-2xl",
+        "on_bg": "#1C1917",
+        "on_bg_muted": "#57534E",
+        "roles": {
+          "link": "#1D4ED8",
+          "error": "#DC2626",
+          "success": "#15803D"
+        }
+      }
+    ],
+    "accent": "#C2410C",
+    "on_accent": "#FFFFFF",
+    "secondary_accent": "#15803D",
+    "on_secondary_accent": "#FFFFFF",
+    "palette_notes": "Warm terracotta (#C2410C) as primary CTA for purchase impulse, Forest Green (#15803D) for Hotmart verification/guarantees, Cream/Bone (#FAF7F2) background for soothing reader experience."
+  },
+  "entry_surfaces": {
+    "/": "Warm split hero with editorial headline, Hotmart verified badge, primary CTA 'Ver Coleção', and interactive featured e-book showcase card",
+    "/sobre": "Editorial storytelling layout with family mission, values grid, author bios, and literary photography",
+    "/loja": "High-conversion e-commerce catalog with search, category tabs (Infantil, Pais & Mães, Valores, Juvenil), price filters, and instant checkout trigger",
+    "/galeria": "Asymmetric bento grid of e-book sample pages, reading illustrations, and reader moments",
+    "/depoimentos": "Social proof cards with verified reader badges, 5-star ratings, family quotes, and audio/video testimonial tags",
+    "/faq": "Clean accordion FAQ addressing download formats (PDF/ePub), Hotmart safety, device compatibility, and 7-day guarantee",
+    "/contato": "Interactive contact form with WhatsApp direct link, email support, and FAQ shortcuts",
+    "/painel": "Secure login-gated admin dashboard for e-book CRUD, Hotmart link management, sales metrics, and site banners",
+    "/videos": "Curated video section with book trailers, storytelling read-aloud clips, and tips for family reading routines",
+    "/vitrine": "Immersive 3D/interactive book carousel & featured bundles with instant Hotmart checkout drawers"
+  },
+  "grids": {
+    "marketing": "grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8",
+    "bento_gallery": "grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-4 md:gap-6",
+    "product_catalog": "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6",
+    "dashboard": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4"
+  },
+  "layouts": {
+    "header": "Sticky glass header (backdrop-blur-xl bg-white/85 border-b border-stone-200/80) with Brand Logo, desktop navigation links (Loja, Vitrine, Sobre, Galeria, Depoimentos, Vídeos, FAQ, Contato), Search/Cart trigger, and direct 'Comprar Agora' CTA button. Mobile bottom bar or sheet menu for seamless 1-handed smartphone access.",
+    "footer": "Rich dark stone footer (bg-[#1C1917]) with brand manifesto, Hotmart secure payment seals, fast links, newsletter for family reading tips, and copyright in Brazilian Portuguese.",
+    "ai_assistant": "Floating bottom-right drawer/widget with intelligent e-book recommendation engine: quiz for age/theme ('Quantos anos tem seu filho?', 'Qual tema busca?'), search by topic, and instant direct links to Hotmart."
+  },
+  "motion": {
+    "library": "motion/react",
+    "presets": {
+      "card_hover": "transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease",
+      "button_press": "active:scale-[0.98]",
+      "fade_in_up": "initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.4 }"
+    }
+  },
+  "accessibility": {
+    "wcag_compliance": "AA (Minimum 4.5:1 text contrast)",
+    "mobile_touch_targets": "Minimum 44px by 44px for all buttons and interactive items",
+    "data_testid_policy": "All interactive elements (buttons, links, search, filters, modals, form inputs, Hotmart checkout links) must have kebab-case data-testid attributes."
+  },
+  "image_urls": {
+    "hero_family": "https://images.unsplash.com/photo-1714646793075-6dbfc604e664?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "family_reading_bed": "https://images.unsplash.com/photo-1543556153-663aaf154a81?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "tablet_cozy_coffee": "https://images.unsplash.com/photo-1676107779674-f77343861e81?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "ebook_reader_device": "https://images.pexels.com/photos/8546475/pexels-photo-8546475.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "children_storybook": "https://images.unsplash.com/photo-1631977807492-75bf1dd900b2?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "reading_illustration": "https://images.unsplash.com/photo-1580713863942-bea7b600d515?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "cozy_reading_floor": "https://images.pexels.com/photos/31145644/pexels-photo-31145644.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "component_path": {
+    "css_entry": "/app/frontend/src/index.css",
+    "app_shell": "/app/frontend/src/App.tsx",
+    "shadcn_ui_root": "/app/frontend/src/components/ui/"
+  },
+  "instructions_to_main_agent": [
+    "1. App is 'E-book para toda família', built in 100% Brazilian Portuguese with elegant editorial styling (Lora + DM Sans).",
+    "2. Pages & Routes required: Home ('/'), Sobre ('/sobre'), Loja ('/loja'), Vitrine ('/vitrine'), Galeria ('/galeria'), Depoimentos ('/depoimentos'), Vídeos ('/videos'), Perguntas Frequentes ('/faq'), Contato ('/contato'), Painel Admin ('/painel' protected by login/session state).",
+    "3. Seed rich e-book collection with diverse family categories (Infantil 0-5, Contos 6-10, Valores & Família, Guia para Pais, Aventuras Juvenis) with realistic BRL prices (e.g., R$ 24,90, R$ 39,90), synopsis, target age, format details (PDF/ePub), and customizable Hotmart checkout URL links.",
+    "4. Implement the AI Assistant ('Assistente de Leitura Familiar') modal/floating drawer allowing users to answer questions, recommend e-books based on child age/theme, and link directly to Hotmart.",
+    "5. Implement Admin Painel with stats (views, clicks, simulated sales), e-book manager (add/edit/delete/toggle featured), Hotmart checkout link editor, and site announcement banner manager.",
+    "6. Ensure all Hotmart CTA buttons ('Comprar no Hotmart com Segurança', 'Garantir Meu E-book') stand out with trust badges (Garantia de 7 dias, Acesso Imediato, Pagamento Seguro via Hotmart).",
+    "7. Include mobile-optimized navigation with touch-friendly bottom drawer or sheet for Brazil mobile visitors."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "prohibitions": [
+      "No generic AI emojis like 🤖 or 🧠 for icons - use Lucide icons (BookOpen, Sparkles, ShieldCheck, Heart, MessageSquareQuote, ShoppingBag, etc.)",
+      "No centered text on large body blocks",
+      "No flat unreadable dark overlays; keep images vibrant with warm scrims",
+      "No unstyled default HTML select/inputs - use shadcn base-ui primitives"
+    ],
+    "must_haves": [
+      "Warm sand background (#FAF7F2) with crisp white cards and terracotta accents (#C2410C)",
+      "data-testid on all buttons, links, tabs, inputs, and checkout triggers",
+      "Currency formatted as R$ XX,XX with Brazilian Portuguese copy throughout"
+    ]
+  }
+}
