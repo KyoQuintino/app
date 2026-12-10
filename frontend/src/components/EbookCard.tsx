@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { brl } from "@/lib/format";
 import type { Ebook } from "@/lib/types";
+import { getEbookCover } from "@/lib/ebookCovers";
 
 // Catalog card: cover, category, title, price — links to the product detail page.
 export default function EbookCard({ ebook }: { ebook: Ebook }) {
@@ -13,9 +14,9 @@ export default function EbookCard({ ebook }: { ebook: Ebook }) {
       className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200/80 bg-card shadow-sm transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-lg"
     >
       <div className="relative aspect-[2/3] overflow-hidden bg-secondary">
-        {ebook.cover_url ? (
+        {cover ? (
           <img
-            src={ebook.cover_url}
+            src={cover}
             alt={`Capa do e-book ${ebook.title}`}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
