@@ -7,6 +7,8 @@ import { getEbookCover } from "@/lib/ebookCovers";
 
 // Catalog card: cover, category, title, price — links to the product detail page.
 export default function EbookCard({ ebook }: { ebook: Ebook }) {
+  const cover = getEbookCover(ebook.title, ebook.cover_url);
+
   return (
     <Link
       to={`/livro/${ebook.id}`}
