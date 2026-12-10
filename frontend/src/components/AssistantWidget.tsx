@@ -96,7 +96,8 @@ export default function AssistantWidget() {
       content: buildAnswer(message, recs),
       ...(recs.length ? { recs } : {}),
     };
-    setEntries((prev) => [...prev, { role: "user", content: message }, answer].slice(-30));
+    const userEntry: ChatEntry = { role: "user", content: message };
+    setEntries((prev) => [...prev, userEntry, answer].slice(-30));
     setBusy(false);
   };
 
