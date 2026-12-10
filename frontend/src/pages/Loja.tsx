@@ -110,12 +110,7 @@ export default function Loja() {
         </div>
       </div>
 
-      {isError ? (
-        <p className="mt-12 rounded-2xl border border-stone-200 bg-card p-6 text-sm text-muted-foreground" data-testid="store-error">
-          Não foi possível carregar o catálogo agora. Atualize a página em instantes — a navegação continua
-          funcionando.
-        </p>
-      ) : filtered.length === 0 && data ? (
+      {filtered.length === 0 && data ? (
         <div className="mt-12 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-stone-300 p-12 text-center" data-testid="store-empty">
           <SearchX className="size-8 text-muted-foreground" aria-hidden />
           <p className="font-heading text-lg font-semibold">Nenhum e-book encontrado</p>
