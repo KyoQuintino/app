@@ -1,12 +1,21 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import PageMeta from "@/components/PageMeta";
-import { apiGet } from "@/lib/api";
-import type { SiteSettings, VideoItem } from "@/lib/types";
+import type { VideoItem } from "@/lib/types";
+
+// Vídeos publicados ficam definidos localmente, sem depender de API ou banco de dados.
+const videos: VideoItem[] = [
+  {
+    id: "viver-em-paz",
+    title: "Viver em Paz para Morrer em Paz",
+    description: "Uma mensagem em vídeo para refletir sobre a vida, a paz e o que realmente importa.",
+    url: "https://raw.githubusercontent.com/KyoQuintino/v-deos/main/viver_em_paz_reels_final.mp4",
+    poster_url: "",
+  },
+];
 
 // Converte links do YouTube (watch, youtu.be, shorts) em URLs de embed.
 function toEmbed(url: string): string | null {
@@ -28,15 +37,16 @@ function toEmbed(url: string): string | null {
   }
 }
 
+function isMp4(url: string): boolean {
+  try {
+    return new URL(url).pathname.toLowerCase().endsWith(".mp4");
+  } catch {
+    return false;
+  }
+}
+
 export default function Videos() {
   const [active, setActive] = useState<VideoItem | null>(null);
-  const { data: settings, isError } = useQuery({
-    queryKey: ["settings"],
-    queryFn: () => apiGet<SiteSettings>("/settings"),
-    retry: false,
-  });
-
-  const videos = settings?.videos ?? [];
 
   return (
     <div>
@@ -56,11 +66,7 @@ export default function Videos() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        {isError ? (
-          <p className="rounded-2xl border border-stone-200 bg-card p-6 text-sm text-muted-foreground" data-testid="videos-error">
-            Não foi possível carregar os vídeos agora — tente novamente em instantes.
-          </p>
-        ) : videos.length === 0 ? (
+        {videos.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-stone-300 p-12 text-center" data-testid="videos-empty">
             <p className="font-heading text-lg font-semibold">Os vídeos chegam em breve.</p>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -88,11 +94,6 @@ export default function Videos() {
                   ) : null}
                   <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(28,25,23,0.15)_0%,rgba(28,25,23,0.6)_100%)]" />
                   <PlayCircle className="absolute left-1/2 top-1/2 size-14 -translate-x-1/2 -translate-y-1/2 text-white drop-shadow transition-transform duration-300 group-hover:scale-110" aria-hidden />
-                  {!video.url ? (
-                    <span className="absolute right-3 top-3 rounded-full bg-[#1C1917]/80 px-3 py-1 text-xs text-white">
-                      Em breve
-                    </span>
-                  ) : null}
                 </button>
                 <div>
                   <h2 className="font-heading text-lg font-semibold">{video.title}</h2>
@@ -120,7 +121,21 @@ export default function Videos() {
       <Dialog open={active !== null} onOpenChange={(o) => !o && setActive(null)}>
         <DialogContent className="sm:max-w-3xl" data-testid="videos-dialog">
           {active ? (
-            active.url && toEmbed(active.url) ? (
+            isMp4(active.url) ? (
+              <div className="aspect-video w-full overflow-hidden rounded-xl bg-black">
+                <video
+                  src={active.url}
+                  title={active.title}
+                  className="h-full w-full"
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                >
+                  Seu navegador não conseguiu reproduzir este vídeo.
+                </video>
+              </div>
+            ) : active.url && toEmbed(active.url) ? (
               <div className="aspect-video w-full overflow-hidden rounded-xl">
                 <iframe
                   src={toEmbed(active.url) as string}
@@ -134,7 +149,7 @@ export default function Videos() {
               <div className="space-y-2 py-6 text-center">
                 <DialogTitle className="font-heading text-2xl">{active.title}</DialogTitle>
                 <p className="text-sm text-muted-foreground">
-                  Este vídeo será publicado em breve. O link pode ser configurado pelo responsável da loja no Painel.
+                  Este vídeo será publicado em breve.
                 </p>
               </div>
             )
