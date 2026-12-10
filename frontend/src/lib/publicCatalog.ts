@@ -243,7 +243,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "HÁBITOS NATURAIS E BEM-ESTAR",
     "description": "Receitas simples para adicionar frescor, cor e intenção aos pequenos hábitos do dia.",
     "synopsis": "Receitas simples para adicionar frescor, cor e intenção aos pequenos hábitos do dia.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/10-sucos-enviado_f80bf5fa.webp",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/10%20Sucos.jpg",
     "hotmart_url": "https://go.hotmart.com/F107560667W",
     "age_range": "",
     "pages": 32,
