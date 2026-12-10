@@ -41,6 +41,9 @@ function normalize(value: string) {
 
 export function getEbookCover(title: string, currentCover?: string) {
   const normalizedTitle = normalize(title);
+  if (normalizedTitle === normalize("A Paz do Diabo")) {
+    return "/covers/a-paz-do-diabo.webp";
+  }
   const match = covers.find(([, aliases]) =>
     aliases.some((alias) => {
       const normalizedAlias = normalize(alias);
