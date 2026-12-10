@@ -11,19 +11,20 @@ import { apiGet } from "@/lib/api";
 import { brl } from "@/lib/format";
 import { ApiError } from "@/lib/api";
 import type { Ebook } from "@/lib/types";
+import { PUBLIC_EBOOKS } from "@/lib/publicCatalog";
 
 export default function Livro() {
   const { id } = useParams<{ id: string }>();
 
   const { data: ebook, isError, error } = useQuery({
     queryKey: ["ebook", id],
-    queryFn: () => apiGet<Ebook>(`/ebooks/${id}`),
+    queryFn: async () => {\n      try { return await apiGet<Ebook>(`/ebooks/${id}`); }\n      catch { const local = PUBLIC_EBOOKS.find((book) => book.id === id); if (local) return local; throw new Error("E-book não encontrado"); }\n    },
     retry: false,
   });
 
   const { data: all } = useQuery({
     queryKey: ["ebooks"],
-    queryFn: () => apiGet<Ebook[]>("/ebooks"),
+    queryFn: async () => {\n      try { const items = await apiGet<Ebook[]>("/ebooks"); return items.length ? items : PUBLIC_EBOOKS; }\n      catch { return PUBLIC_EBOOKS; }\n    },
   });
 
   if (isError && error instanceof ApiError && error.status === 404) {
