@@ -1,7 +1,7 @@
 const BASE = "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/";
 
 const covers: Array<[string, string[]]> = [
-  ["10%20Sucos.jpg", ["10 sucos"]],
+  ["10 Sucos.jpg", ["10 sucos"]],
   ["100-sucos-medicinas.jpg", ["100 sucos", "100 sucos medicinais"]],
   ["101-sucos-detox-cover.jpg", ["101 sucos", "101 sucos detox", "sucos detox"]],
   ["21-dias.jpg", ["21 dias"]],
