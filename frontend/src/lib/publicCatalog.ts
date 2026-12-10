@@ -694,7 +694,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "description": "Um guia introdutório para conhecer conceitos de Programação Neurolinguística e explorar comunicação, padrões de pensamento e objetivos.",
     "synopsis": "Um guia introdutório para conhecer conceitos de Programação Neurolinguística e explorar comunicação, padrões de pensamento e objetivos.",
     "cover_url": "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/pnl-segredo-nova-capa.webp",
-    "hotmart_url": "/pnl-segredo",
+    "hotmart_url": "",
     "age_range": "",
     "pages": 32,
     "file_format": "PDF",
