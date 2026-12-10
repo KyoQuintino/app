@@ -17,7 +17,7 @@ export default function Loja() {
   const [params] = useSearchParams();
   const [categoria, setCategoria] = useState(params.get("categoria") ?? "todos");
   const [q, setQ] = useState("");
-  const [sort, setSort] = useState<Sort>("relevancia");
+  const [sort, setSort] = useState<Sort>("titulo");
 
   const { data, isError } = useQuery({
     queryKey: ["ebooks"],
@@ -78,7 +78,7 @@ export default function Loja() {
           </div>
           <Select value={sort} onValueChange={(v) => setSort(v as Sort)}>
             <SelectTrigger className="sm:w-52" data-testid="store-sort-select" aria-label="Ordenar catálogo">
-              <SelectValue>{sort === "relevancia" ? "Ordenar: relevância" : sort === "preco-asc" ? "Menor preço" : sort === "preco-desc" ? "Maior preço" : "Título (A–Z)"}</SelectValue>
+              <SelectValue>{sort === "relevancia" ? "Relevância" : sort === "preco-asc" ? "Menor preço" : sort === "preco-desc" ? "Maior preço" : "Título (A–Z)"}</SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="relevancia">Relevância</SelectItem>
