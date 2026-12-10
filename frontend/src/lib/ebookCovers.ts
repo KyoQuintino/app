@@ -49,5 +49,5 @@ export function getEbookCover(title: string, currentCover?: string) {
         normalizedAlias.includes(normalizedTitle);
     }),
   );
-  return match ? BASE + encodeURI(match[0]).replace(/#/g, "%23") : currentCover || "";
+  return currentCover || (match ? BASE + encodeURI(match[0]).replace(/#/g, "%23") : "");
 }
