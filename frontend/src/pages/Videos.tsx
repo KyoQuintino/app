@@ -13,7 +13,7 @@ const videos: VideoItem[] = [
     title: "Viver em Paz para Morrer em Paz",
     description: "Uma mensagem em vídeo para refletir sobre a vida, a paz e o que realmente importa.",
     url: "https://raw.githubusercontent.com/KyoQuintino/v-deos/main/viver_em_paz_reels_final.mp4",
-    poster_url: "",
+    poster_url: "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/vacuidar_2f64436f.webp",
   },
 ];
 
