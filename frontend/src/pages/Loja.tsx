@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { Ebook } from "@/lib/types";
+import { PUBLIC_EBOOKS } from "@/lib/publicCatalog";
 
 type Sort = "relevancia" | "preco-asc" | "preco-desc" | "titulo";
 
@@ -21,7 +22,7 @@ export default function Loja() {
 
   const { data, isError } = useQuery({
     queryKey: ["ebooks"],
-    queryFn: () => apiGet<Ebook[]>("/ebooks"),
+    queryFn: async () => {\n      try { const items = await apiGet<Ebook[]>("/ebooks"); return items.length ? items : PUBLIC_EBOOKS; }\n      catch { return PUBLIC_EBOOKS; }\n    },
   });
 
   const filtered = (() => {
