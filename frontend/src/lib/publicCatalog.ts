@@ -153,7 +153,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "DEVOCIONAL · SABEDORIA BÍBLICA",
     "description": "Sabedoria para viver. Uma reflexão de cada vez, com espaço para presença e prática.",
     "synopsis": "Sabedoria para viver. Uma reflexão de cada vez, com espaço para presença e prática.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/devocional-proverbios-capa_f6b73a74.webp",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/devocional-proverbios-joao-kyo/main/assets/marketing/originals/devocional-proverbios-capa.png",
     "hotmart_url": "https://go.hotmart.com/V107767990Y",
     "age_range": "",
     "pages": 32,
