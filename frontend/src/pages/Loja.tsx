@@ -20,7 +20,7 @@ export default function Loja() {
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("titulo");
 
-  const { data, isError } = useQuery({
+  const { data } = useQuery({
     queryKey: ["ebooks"],
     queryFn: async () => {\n      try { const items = await apiGet<Ebook[]>("/ebooks"); return items.length ? items : PUBLIC_EBOOKS; }\n      catch { return PUBLIC_EBOOKS; }\n    },
   });
