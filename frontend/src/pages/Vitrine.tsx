@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, ChevronLeft, ChevronRight, Gift, Package, Sparkles } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import CheckoutButton from "@/components/CheckoutButton";
@@ -8,9 +7,10 @@ import TrustBadges from "@/components/TrustBadges";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { apiGet } from "@/lib/api";
 import { brl } from "@/lib/format";
 import type { Ebook } from "@/lib/types";
+import { PUBLIC_EBOOKS } from "@/lib/publicCatalog";
+import { getEbookCover } from "@/lib/ebookCovers";
 
 const BUNDLES = [
   {
@@ -40,10 +40,7 @@ export default function Vitrine() {
   const [quickview, setQuickview] = useState<Ebook | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
 
-  const { data: featured } = useQuery({
-    queryKey: ["ebooks", { destaque: true }],
-    queryFn: () => apiGet<Ebook[]>("/ebooks?destaque=true"),
-  });
+  const featured = PUBLIC_EBOOKS.filter((ebook) => ebook.featured);
 
   const scrollBy = (dir: number) => {
     carouselRef.current?.scrollBy({ left: dir * 340, behavior: "smooth" });
@@ -84,14 +81,19 @@ export default function Vitrine() {
           data-testid="vitrine-carousel"
           className="mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:thin]"
         >
-          {(featured ?? []).map((ebook) => (
+          {featured.map((ebook) => (
             <article
               key={ebook.id}
               data-testid={`vitrine-card-${ebook.id}`}
               className="flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-stone-200/80 bg-card shadow-sm sm:w-[320px]"
             >
-              {ebook.cover_url ? (
-                <img src={ebook.cover_url} alt={`Capa do e-book ${ebook.title}`} className="aspect-[2/3] w-full object-cover" />
+              {getEbookCover(ebook.title, ebook.cover_url) ? (
+                <img
+                  src={getEbookCover(ebook.title, ebook.cover_url)}
+                  alt={`Capa do e-book ${ebook.title}`}
+                  className="aspect-[2/3] w-full object-cover"
+                  onError={(event) => { event.currentTarget.style.display = "none"; }}
+                />
               ) : null}
               <div className="flex flex-1 flex-col gap-2 p-5">
                 <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{ebook.category}</p>
@@ -149,11 +151,12 @@ export default function Vitrine() {
         <DialogContent className="sm:max-w-lg" data-testid="vitrine-quickview-dialog">
           {quickview ? (
             <div className="grid gap-6 sm:grid-cols-[140px_1fr]">
-              {quickview.cover_url ? (
+              {getEbookCover(quickview.title, quickview.cover_url) ? (
                 <img
-                  src={quickview.cover_url}
+                  src={getEbookCover(quickview.title, quickview.cover_url)}
                   alt={`Capa do e-book ${quickview.title}`}
                   className="aspect-[2/3] w-full rounded-xl object-cover"
+                  onError={(event) => { event.currentTarget.style.display = "none"; }}
                 />
               ) : null}
               <div className="space-y-3">
