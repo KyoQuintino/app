@@ -12,6 +12,7 @@ import { apiGet } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import { CATEGORIES } from "@/lib/categories";
 import type { Ebook, Novidade, Testimonial } from "@/lib/types";
+import { getEbookCover } from "@/lib/ebookCovers";
 
 const HERO_IMG =
   "https://images.unsplash.com/photo-1714646793075-6dbfc604e664?crop=entropy&cs=srgb&fm=jpg&q=85";
@@ -105,9 +106,9 @@ export default function Home() {
                 data-testid="hero-featured-card"
                 className="group block w-56 rounded-2xl border border-white/20 bg-white/10 p-3 shadow-2xl backdrop-blur-md transition-transform duration-300 hover:-translate-y-1"
               >
-                {featured.data[0].cover_url ? (
+                {getEbookCover(featured.data[0].title, featured.data[0].cover_url) ? (
                   <img
-                    src={featured.data[0].cover_url}
+                    src={getEbookCover(featured.data[0].title, featured.data[0].cover_url)}
                     alt={`Capa do e-book ${featured.data[0].title}`}
                     className="aspect-[2/3] w-full rounded-xl object-cover"
                   />
@@ -160,7 +161,7 @@ export default function Home() {
               <ArrowRight className="size-4" aria-hidden />
             </Link>
           </motion.div>
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-2">
             {(featured.data ?? []).slice(0, 4).map((ebook) => (
               <EbookCard key={ebook.id} ebook={ebook} />
             ))}
