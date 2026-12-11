@@ -855,7 +855,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "RENDA EXTRA · EMPREENDEDORISMO",
     "description": "Conheça 20 ideias para explorar oportunidades de renda extra e desenvolver iniciativas próprias.",
     "synopsis": "Um guia com 20 maneiras de explorar oportunidades de renda extra e desenvolver iniciativas próprias.",
-    "cover_url": "",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/image-1.jpeg",
     "hotmart_url": "https://20-maneiras-de-fazer-1000-em-7-dias.vercel.app/",
     "age_range": "",
     "pages": 32,
