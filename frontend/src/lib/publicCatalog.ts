@@ -866,4 +866,23 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "clicks": 0,
     "created_at": "2026-12-10T00:00:00.000Z"
   }
+,
+  {
+    "id": "dq-49",
+    "title": "Mente Organizada",
+    "author": "DigitalQuintino",
+    "category": "ORGANIZAÇÃO PESSOAL · FOCO · CLAREZA MENTAL",
+    "description": "Um guia para organizar informações, proteger sua atenção e tomar decisões com mais clareza em meio à sobrecarga do dia a dia.",
+    "synopsis": "Explore formas de organizar contexto, prioridades, tarefas e informações para reduzir o ruído mental e dedicar mais atenção ao que realmente importa.",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/mente-organizada/main/client/public/mente-organizada-capa.png",
+    "hotmart_url": "https://pay.hotmart.com/C108901457R",
+    "age_range": "",
+    "pages": 32,
+    "file_format": "PDF",
+    "price": 29.9,
+    "featured": true,
+    "views": 0,
+    "clicks": 0,
+    "created_at": "2026-12-10T00:00:00.000Z"
+  }
 ];
