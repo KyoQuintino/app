@@ -847,5 +847,23 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "views": 0,
     "clicks": 0,
     "created_at": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "dq-48",
+    "title": "20 Maneiras de Fazer R$ 1.000 em 7 Dias",
+    "author": "DigitalQuintino",
+    "category": "RENDA EXTRA · EMPREENDEDORISMO",
+    "description": "Conheça 20 ideias para explorar oportunidades de renda extra e desenvolver iniciativas próprias.",
+    "synopsis": "Um guia com 20 maneiras de explorar oportunidades de renda extra e desenvolver iniciativas próprias.",
+    "cover_url": "",
+    "hotmart_url": "https://20-maneiras-de-fazer-1000-em-7-dias.vercel.app/",
+    "age_range": "",
+    "pages": 32,
+    "file_format": "PDF",
+    "price": 29.9,
+    "featured": true,
+    "views": 0,
+    "clicks": 0,
+    "created_at": "2026-12-10T00:00:00.000Z"
   }
 ];
