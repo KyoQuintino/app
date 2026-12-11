@@ -874,7 +874,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "ORGANIZAÇÃO PESSOAL · FOCO · CLAREZA MENTAL",
     "description": "Um guia para organizar informações, proteger sua atenção e tomar decisões com mais clareza em meio à sobrecarga do dia a dia.",
     "synopsis": "Explore formas de organizar contexto, prioridades, tarefas e informações para reduzir o ruído mental e dedicar mais atenção ao que realmente importa.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/mente-organizada/main/client/public/mente-organizada-capa.png",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/mente%20organizada.jpg",
     "hotmart_url": "https://pay.hotmart.com/C108901457R",
     "age_range": "",
     "pages": 32,
