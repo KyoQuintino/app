@@ -884,5 +884,23 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "views": 0,
     "clicks": 0,
     "created_at": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "dq-48",
+    "title": "O Poder de Ser Intencional: Você Atrai o que Manifesta",
+    "author": "Rose Gomes",
+    "category": "DESENVOLVIMENTO PESSOAL · INTENCIONALIDADE · PROPÓSITO",
+    "description": "Um convite para deixar de esperar a vida acontecer e agir com intencionalidade na construção do futuro, com objetivos de curto, médio e longo prazo.",
+    "synopsis": "Um convite para deixar de esperar a vida acontecer e agir com intencionalidade na construção do futuro, com objetivos de curto, médio e longo prazo.",
+    "cover_url": "https://o-poder-de-ser-intencional.vercel.app/",
+    "hotmart_url": "https://o-poder-de-ser-intencional.vercel.app/",
+    "age_range": "",
+    "pages": 98,
+    "file_format": "PDF",
+    "price": 29.9,
+    "featured": true,
+    "views": 0,
+    "clicks": 0,
+    "created_at": "2026-12-11T00:00:00.000Z"
   }
 ];
