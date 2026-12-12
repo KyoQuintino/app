@@ -3,7 +3,14 @@ are set: /api/clerk/config for the frontend, the /api/__clerk production relay
 (zero DNS per app), and the require_user dependency for protected routes."""
 
 import os
+import hmac
+import hashlib
+import json
+import time
+import secrets
 from functools import lru_cache
+
+from pydantic import BaseModel, EmailStr
 
 import jwt
 import requests
@@ -129,3 +136,77 @@ def require_user(request: Request) -> dict:
         raise HTTPException(status_code=401, detail="Not signed in")
     claims = verify_session_token(token)
     return {"user_id": claims["sub"], "session_id": claims.get("sid"), "claims": claims}
+
+
+class AdminLoginBody(BaseModel):
+    email: EmailStr
+    password: str
+
+
+_ADMIN_EMAIL = "markyoquintino@gmail.com"
+_ADMIN_COOKIE = "dq_admin_session"
+_SESSION_TTL = 12 * 60 * 60
+
+
+def _session_secret() -> str:
+    return os.environ.get("SESSION_SECRET", "")
+
+
+def _sign_session(email: str) -> str:
+    payload = json.dumps({"email": email, "exp": int(time.time()) + _SESSION_TTL}, separators=(",", ":")).encode()
+    encoded = __import__("base64").urlsafe_b64encode(payload).decode().rstrip("=")
+    signature = hmac.new(_session_secret().encode(), encoded.encode(), hashlib.sha256).hexdigest()
+    return encoded + "." + signature
+
+
+def read_admin_session(request: Request) -> dict | None:
+    token = request.cookies.get(_ADMIN_COOKIE, "")
+    secret = _session_secret()
+    if not token or not secret:
+        return None
+    try:
+        encoded, signature = token.rsplit(".", 1)
+        expected = hmac.new(secret.encode(), encoded.encode(), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(signature, expected):
+            return None
+        padded = encoded + "=" * (-len(encoded) % 4)
+        claims = json.loads(__import__("base64").urlsafe_b64decode(padded))
+        if claims.get("email") != _ADMIN_EMAIL or int(claims.get("exp", 0)) < int(time.time()):
+            return None
+        return claims
+    except (ValueError, TypeError, json.JSONDecodeError):
+        return None
+
+
+@clerk_router.post("/admin-auth/login")
+def admin_login(body: AdminLoginBody, response: Response):
+    configured_password = os.environ.get("ADMIN_PASSWORD", "")
+    secret = _session_secret()
+    if not configured_password or not secret:
+        raise HTTPException(status_code=503, detail="A autenticação administrativa ainda não foi configurada.")
+    if body.email.lower() != _ADMIN_EMAIL or not secrets.compare_digest(body.password, configured_password):
+        raise HTTPException(status_code=401, detail="E-mail ou senha incorretos.")
+    response.set_cookie(
+        key=_ADMIN_COOKIE,
+        value=_sign_session(_ADMIN_EMAIL),
+        max_age=_SESSION_TTL,
+        httponly=True,
+        secure=os.environ.get("COOKIE_SECURE", "true").lower() == "true",
+        samesite="strict",
+        path="/",
+    )
+    return {"email": _ADMIN_EMAIL, "role": "admin"}
+
+
+@clerk_router.post("/admin-auth/logout")
+def admin_logout(response: Response):
+    response.delete_cookie(_ADMIN_COOKIE, path="/", httponly=True, secure=os.environ.get("COOKIE_SECURE", "true").lower() == "true", samesite="strict")
+    return {"ok": True}
+
+
+@clerk_router.get("/admin-auth/me")
+def admin_me(request: Request):
+    session = read_admin_session(request)
+    if not session:
+        raise HTTPException(status_code=401, detail="Sessão administrativa inválida ou expirada.")
+    return {"email": session["email"], "role": "admin"}
