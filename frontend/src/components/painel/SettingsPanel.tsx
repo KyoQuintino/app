@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "@clerk/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Save } from "lucide-react";
 import { toast } from "sonner";
@@ -11,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export default function SettingsPanel() {
-  const { getToken } = useAuth();
+  const getToken = async () => null;
   const queryClient = useQueryClient();
   const { data: settings } = useQuery({
     queryKey: ["settings"],
