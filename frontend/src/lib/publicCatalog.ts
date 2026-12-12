@@ -9,7 +9,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "RESPONSABILIDADE PESSOAL",
     "description": "Um livro direto, provocador e sem anestesia para quem cansou de esperar a vida acontecer.",
     "synopsis": "Um livro direto, provocador e sem anestesia para quem cansou de esperar a vida acontecer.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/vacuidar_2f64436f.webp",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/vai%20cuidar.jpg",
     "hotmart_url": "https://go.hotmart.com/E107584023H",
     "age_range": "",
     "pages": 32,
