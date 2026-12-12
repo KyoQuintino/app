@@ -225,7 +225,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "LEITURA GUIADA · AUTOCONHECIMENTO",
     "description": "Um convite para perceber padrões, abrir novas possibilidades e experimentar outro jeito de estar no mundo.",
     "synopsis": "Um convite para perceber padrões, abrir novas possibilidades e experimentar outro jeito de estar no mundo.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/quebrando_a851a4a0.webp",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/quebrando%20h%C3%A1bito.jpg",
     "hotmart_url": "https://go.hotmart.com/U107546962B",
     "age_range": "",
     "pages": 32,
