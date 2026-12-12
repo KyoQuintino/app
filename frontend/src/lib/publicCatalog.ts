@@ -135,7 +135,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "SABEDORIA CRISTÃ ATEMPORAL",
     "description": "Uma pausa necessária para voltar ao essencial — menos peso, mais verdade e uma fé que acolhe.",
     "synopsis": "Uma pausa necessária para voltar ao essencial — menos peso, mais verdade e uma fé que acolhe.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/graca-pura-para-todos.webp",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/graca%20pura.jpg",
     "hotmart_url": "https://go.hotmart.com/X107766876V",
     "age_range": "",
     "pages": 32,
