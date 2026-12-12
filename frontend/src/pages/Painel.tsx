@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, Eye, MessageSquare, MousePointerClick, ShieldAlert, Sparkles } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
