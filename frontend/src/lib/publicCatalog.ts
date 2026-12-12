@@ -405,7 +405,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "FÉ EM FAMÍLIA · INFÂNCIA",
     "description": "Pequenas verdades. Grandes sementes para uma fé viva, compartilhada e cheia de ternura.",
     "synopsis": "Pequenas verdades. Grandes sementes para uma fé viva, compartilhada e cheia de ternura.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/jesus_abe8e523.webp",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/Jesus%20ama.jpg",
     "hotmart_url": "https://go.hotmart.com/V107625668R",
     "age_range": "",
     "pages": 32,
