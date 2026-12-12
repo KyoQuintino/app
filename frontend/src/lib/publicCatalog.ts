@@ -711,7 +711,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "DESENVOLVIMENTO PESSOAL · SUPERAÇÃO",
     "description": "Uma leitura para atravessar períodos difíceis, reconhecer aprendizados e encontrar caminhos para recomeçar.",
     "synopsis": "Uma leitura para atravessar períodos difíceis, reconhecer aprendizados e encontrar caminhos para recomeçar.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/pic_enlarge_94206095813385_94209637153767.png",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/O%20pior%20ano.png",
     "hotmart_url": "https://piorano-jdavg4xc.manus.space/",
     "age_range": "",
     "pages": 32,
