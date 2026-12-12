@@ -62,7 +62,11 @@ def _primary_email(clerk_user: dict) -> str:
     return emails[0]["email_address"] if emails else ""
 
 
-async def current_member(user: dict = Depends(require_user)) -> dict:
+async def current_member(request: Request) -> dict:
+    admin_session = read_admin_session(request)
+    if admin_session:
+        return {"user_id": "site-admin", "email": admin_session["email"], "role": "admin", "env": ENV}
+    user = require_user(request)
     uid = user["user_id"]
     member = await db.users.find_one({"user_id": uid}, {"_id": 0})
     if member is None or not member.get("role"):
