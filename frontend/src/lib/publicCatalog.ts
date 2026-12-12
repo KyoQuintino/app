@@ -81,7 +81,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "HÁBITOS NATURAIS E BEM-ESTAR",
     "description": "Um guia direto para criar uma rotina mais leve, ativa e saudável com receitas e passos que cabem na vida real.",
     "synopsis": "Um guia direto para criar uma rotina mais leve, ativa e saudável com receitas e passos que cabem na vida real.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/detox_544e70c0.webp",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/detox%20perfeito.jpg",
     "hotmart_url": "https://go.hotmart.com/K106566519N",
     "age_range": "",
     "pages": 32,
