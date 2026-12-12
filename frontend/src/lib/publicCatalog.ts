@@ -45,7 +45,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "SABEDORIA CRISTÃ ATEMPORAL",
     "description": "Descubra como reconhecer a falsa paz, fortalecer sua vigilância e descansar na paz que só Deus oferece.",
     "synopsis": "Descubra como reconhecer a falsa paz, fortalecer sua vigilância e descansar na paz que só Deus oferece.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/paz_79a26faf.webp",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/A%20paz%20do%20diabo.jpg",
     "hotmart_url": "https://go.hotmart.com/R106774018S",
     "age_range": "",
     "pages": 32,
