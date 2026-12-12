@@ -31,6 +31,7 @@ async function request<T>(method: string, path: string, body?: JsonBody, token?:
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
+    credentials: "same-origin",
   });
 
   // FastAPI reports request-validation failures as 422 with a {detail: [...]} body.
