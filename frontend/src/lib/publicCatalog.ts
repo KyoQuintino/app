@@ -387,7 +387,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "FÉ, CULTURA E PENSAMENTO",
     "description": "Leia, entenda e reflita sobre as ideias que moldam o nosso tempo.",
     "synopsis": "Leia, entenda e reflita sobre as ideias que moldam o nosso tempo.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/guerra_4523fd12.webp",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/guerra%20cultural.jpg",
     "hotmart_url": "https://go.hotmart.com/N107588055G",
     "age_range": "",
     "pages": 32,
