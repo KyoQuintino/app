@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
-import { useAuth } from "@clerk/react";
+import { useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, Eye, MessageSquare, MousePointerClick, ShieldAlert, Sparkles } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
-import { apiGet } from "@/lib/api";
+import { apiGet, apiPost } from "@/lib/api";
 import type { AdminStats, Me } from "@/lib/types";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import EbookManager from "@/components/painel/EbookManager";
@@ -25,34 +25,23 @@ function StatCard({ icon: Icon, label, value, testId }: { icon: typeof Eye; labe
 }
 
 export default function Painel() {
-  const { isLoaded, isSignedIn, getToken } = useAuth();
-  const [token, setToken] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (isSignedIn) {
-      getToken()
-        .then((t) => setToken(t))
-        .catch(() => setToken(null));
-    } else {
-      setToken(null);
-    }
-  }, [isSignedIn, getToken]);
+  const navigate = useNavigate();
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const me = useQuery({
-    queryKey: ["me", token],
-    queryFn: () => apiGet<Me>("/me", token ?? undefined),
-    enabled: !!token,
+    queryKey: ["me"],
+    queryFn: () => apiGet<Me>("/me"),
     retry: false,
   });
 
   const stats = useQuery({
-    queryKey: ["admin-stats", token],
-    queryFn: () => apiGet<AdminStats>("/admin/stats", token ?? undefined),
-    enabled: !!token && me.data?.role === "admin",
+    queryKey: ["admin-stats"],
+    queryFn: () => apiGet<AdminStats>("/admin/stats"),
+    enabled: me.data?.role === "admin",
     retry: false,
   });
 
-  if (!isLoaded || (!!isSignedIn && me.isLoading)) {
+  if (me.isLoading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="h-40 animate-pulse rounded-2xl bg-stone-200" />
@@ -60,7 +49,7 @@ export default function Painel() {
     );
   }
 
-  if (!isSignedIn) return <Navigate to="/sign-in" replace />;
+  if (me.isError) return <Navigate to="/sign-in" replace />;
 
   if (me.data && me.data.role !== "admin") {
     return (
@@ -81,7 +70,7 @@ export default function Painel() {
       <PageMeta title="Painel" description="Painel do responsável da loja: catálogo, links da Hotmart, mensagens e configurações." />
       <div className="space-y-2">
         <p className="text-sm font-medium uppercase tracking-widest text-primary">Painel</p>
-        <h1 className="font-heading text-4xl">Gerencie a estante.</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="font-heading text-4xl">Gerencie a estante.</h1><button type="button" disabled={loggingOut} onClick={async () => { setLoggingOut(true); try { await apiPost("/admin-auth/logout"); } finally { navigate("/sign-in", { replace: true }); } }} className="rounded-md border px-4 py-2 text-sm font-medium hover:bg-muted">{loggingOut ? "Saindo…" : "Sair"}</button></div>
       </div>
 
       <Tabs defaultValue="visao" className="mt-10">
