@@ -17,6 +17,7 @@ import SignInPage from "@/pages/SignInPage";
 // One <Route> per page in src/pages; BrowserRouter already wraps this in main.tsx.
 export default function App() {
   return (
+    <>
       <Routes>
         <Route element={<SiteLayout />}>
           <Route path="/" element={<Home />} />
@@ -35,5 +36,6 @@ export default function App() {
         <Route path="/sign-in/*" element={<SignInPage />} />
       </Routes>
       <Toaster position="bottom-right" richColors />
+    </>
   );
 }
