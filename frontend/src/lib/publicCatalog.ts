@@ -549,7 +549,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "AUTOCONHECIMENTO · BEM-ESTAR",
     "description": "A vida que você quer também se constrói em pequenos passos.",
     "synopsis": "A vida que você quer também se constrói em pequenos passos.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/efeito-novo_553926f4.webp",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/efeito%20composto.jpg",
     "hotmart_url": "https://go.hotmart.com/M107928910P",
     "age_range": "",
     "pages": 32,
