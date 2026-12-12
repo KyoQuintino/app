@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "@clerk/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Mail } from "lucide-react";
 import { toast } from "sonner";
@@ -10,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export default function MessagesPanel() {
-  const { getToken } = useAuth();
+  const getToken = async () => null;
   const queryClient = useQueryClient();
   const { data: messages } = useQuery({
     queryKey: ["contact-messages"],
