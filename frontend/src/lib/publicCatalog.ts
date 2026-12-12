@@ -892,7 +892,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "DESENVOLVIMENTO PESSOAL · INTENCIONALIDADE · PROPÓSITO",
     "description": "Um convite para deixar de esperar a vida acontecer e agir com intencionalidade na construção do futuro, com objetivos de curto, médio e longo prazo.",
     "synopsis": "Um convite para deixar de esperar a vida acontecer e agir com intencionalidade na construção do futuro, com objetivos de curto, médio e longo prazo.",
-    "cover_url": "https://o-poder-de-ser-intencional.vercel.app/",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/O%20poder%20de%20ser%20intensional.jpg",
     "hotmart_url": "https://o-poder-de-ser-intencional.vercel.app/",
     "age_range": "",
     "pages": 98,
