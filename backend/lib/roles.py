@@ -8,10 +8,10 @@ signs in with a verified email listed in ADMIN_EMAIL.
 import os
 
 import requests
-from fastapi import Depends, HTTPException
+from fastapi import Depends, HTTPException, Request
 from pymongo import ReturnDocument
 
-from clerk_auth import require_user
+from clerk_auth import require_user, read_admin_session
 from lib.db import db
 
 # Highest first; keep `admin`.
