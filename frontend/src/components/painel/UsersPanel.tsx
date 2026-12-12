@@ -1,4 +1,3 @@
-import { useAuth } from "@clerk/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { apiGet, apiPatch } from "@/lib/api";
@@ -12,7 +11,7 @@ interface UsersResponse {
 }
 
 export default function UsersPanel() {
-  const { getToken } = useAuth();
+  const getToken = async () => null;
   const queryClient = useQueryClient();
   const { data } = useQuery({
     queryKey: ["users"],
