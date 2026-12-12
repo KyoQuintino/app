@@ -1,6 +1,5 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
-import ClerkAuthProvider from "@/components/auth/ClerkAuthProvider";
 import SiteLayout from "@/components/layout/SiteLayout";
 import Home from "@/pages/Home";
 import Sobre from "@/pages/Sobre";
@@ -14,12 +13,10 @@ import Faq from "@/pages/Faq";
 import Contato from "@/pages/Contato";
 import Painel from "@/pages/Painel";
 import SignInPage from "@/pages/SignInPage";
-import SignUpPage from "@/pages/SignUpPage";
 
 // One <Route> per page in src/pages; BrowserRouter already wraps this in main.tsx.
 export default function App() {
   return (
-    <ClerkAuthProvider>
       <Routes>
         <Route element={<SiteLayout />}>
           <Route path="/" element={<Home />} />
@@ -36,9 +33,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
         <Route path="/sign-in/*" element={<SignInPage />} />
-        <Route path="/sign-up/*" element={<SignUpPage />} />
       </Routes>
       <Toaster position="bottom-right" richColors />
-    </ClerkAuthProvider>
   );
 }
