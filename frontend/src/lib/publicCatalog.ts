@@ -27,7 +27,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "GUIA PRÁTICO PARA PAIS",
     "description": "Um caminho simples, amoroso e possível para fazer da oração um momento especial na rotina da sua família.",
     "synopsis": "Um caminho simples, amoroso e possível para fazer da oração um momento especial na rotina da sua família.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/orar_330d0d6f.webp",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/ensinando.jpg",
     "hotmart_url": "https://go.hotmart.com/P107153571O",
     "age_range": "",
     "pages": 32,
