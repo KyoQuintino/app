@@ -117,7 +117,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "JORNADA CRISTÃ DE TRANSFORMAÇÃO",
     "description": "Um caminho de 30 capítulos para sair do automático, reencontrar direção e caminhar com mais fé, propósito e esperança.",
     "synopsis": "Um caminho de 30 capítulos para sair do automático, reencontrar direção e caminhar com mais fé, propósito e esperança.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/metanoia_20553865.webp",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/metanoia.jpg",
     "hotmart_url": "https://go.hotmart.com/X107511300K",
     "age_range": "",
     "pages": 32,
