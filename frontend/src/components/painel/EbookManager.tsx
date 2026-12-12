@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useAuth } from "@clerk/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Download, Pencil, Plus, Star, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
@@ -33,7 +32,7 @@ const emptyForm = {
 };
 
 export default function EbookManager() {
-  const { getToken } = useAuth();
+  const getToken = async () => null;
   const queryClient = useQueryClient();
   const { data: ebooks } = useQuery({ queryKey: ["ebooks"], queryFn: () => apiGet<Ebook[]>("/ebooks") });
 
