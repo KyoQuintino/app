@@ -783,7 +783,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "category": "COMUNICAÇÃO · LINGUAGEM CORPORAL",
     "description": "Uma leitura sobre a linguagem não verbal e como gestos, posturas e atitudes também participam da comunicação humana.",
     "synopsis": "Uma leitura sobre a linguagem não verbal e como gestos, posturas e atitudes também participam da comunicação humana.",
-    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/o-corpo-fala-capa.svg",
+    "cover_url": "https://raw.githubusercontent.com/KyoQuintino/Capas-de-E-book/main/o%20corpo%20fala.jpg",
     "hotmart_url": "https://o-corpo-fala-gpt.vercel.app/",
     "age_range": "",
     "pages": 32,
