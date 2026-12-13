@@ -21,7 +21,7 @@ export default function Loja() {
 
   const { data } = useQuery({
     queryKey: ["ebooks"],
-    queryFn: async () => PUBLIC_EBOOKS,
+    queryFn: async () => { try { const items = await apiGet<Ebook[]>("/ebooks"); return items.length ? items : PUBLIC_EBOOKS; } catch { return PUBLIC_EBOOKS; } },
   });
 
   const filtered = (() => {
