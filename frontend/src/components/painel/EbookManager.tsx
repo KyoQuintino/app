@@ -29,6 +29,8 @@ const emptyForm = {
   cover_url: "",
   hotmart_url: "",
   featured: false,
+  on_sale: false,
+  sale_price: null as number | null,
 };
 
 export default function EbookManager() {
@@ -120,6 +122,8 @@ export default function EbookManager() {
       cover_url: ebook.cover_url,
       hotmart_url: ebook.hotmart_url,
       featured: ebook.featured,
+      on_sale: ebook.on_sale ?? false,
+      sale_price: ebook.sale_price ?? null,
     });
     setDialogOpen(true);
   };
@@ -287,9 +291,15 @@ export default function EbookManager() {
               <Label htmlFor="ebook-format">Formato</Label>
               <Input id="ebook-format" value={form.file_format} onChange={(e) => set({ file_format: e.target.value })} data-testid="ebook-form-format-input" />
             </div>
-            <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="ebook-cover">URL da capa</Label>
-              <Input id="ebook-cover" value={form.cover_url} onChange={(e) => set({ cover_url: e.target.value })} placeholder="https://…" data-testid="ebook-form-cover-input" />
+            <div className="space-y-2 sm:col-span-2">
+              <Label htmlFor="ebook-cover">Capa do e-book (URL da imagem)</Label>
+              <Input id="ebook-cover" value={form.cover_url} onChange={(e) => set({ cover_url: e.target.value })} placeholder="Cole o endereço da imagem: https://…" data-testid="ebook-form-cover-input" />
+              {form.cover_url ? (
+                <div className="flex items-center gap-3 rounded-xl border bg-muted/30 p-3">
+                  <img src={form.cover_url} alt="Prévia da capa" className="h-28 w-20 rounded-md object-cover shadow-sm" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+                  <p className="text-xs text-muted-foreground">Prévia da capa. Confira se a imagem está correta antes de salvar.</p>
+                </div>
+              ) : <p className="text-xs text-muted-foreground">A capa aparecerá na vitrine e na página do produto.</p>}
             </div>
             <div className="space-y-1.5 sm:col-span-2">
               <Label htmlFor="ebook-hotmart">Link de checkout da Hotmart</Label>
@@ -310,16 +320,30 @@ export default function EbookManager() {
               <Label htmlFor="ebook-description">Descrição completa</Label>
               <Textarea id="ebook-description" value={form.description} onChange={(e) => set({ description: e.target.value })} rows={4} data-testid="ebook-form-description-textarea" />
             </div>
-            <label className="flex items-center gap-2 sm:col-span-2">
-              <Checkbox checked={form.featured} onCheckedChange={(checked: boolean) => set({ featured: checked })} data-testid="ebook-form-featured-checkbox" />
-              <span className="text-sm">Exibir nos destaques da home e da vitrine</span>
-            </label>
+            <div className="space-y-3 rounded-xl border p-4 sm:col-span-2">
+              <p className="font-medium">Visibilidade e promoção</p>
+              <label className="flex items-center gap-2">
+                <Checkbox checked={form.featured} onCheckedChange={(checked: boolean) => set({ featured: checked })} data-testid="ebook-form-featured-checkbox" />
+                <span className="text-sm">Exibir nos destaques da página inicial e da vitrine</span>
+              </label>
+              <label className="flex items-center gap-2">
+                <Checkbox checked={form.on_sale} onCheckedChange={(checked: boolean) => set({ on_sale: checked, sale_price: checked ? form.sale_price : null })} data-testid="ebook-form-onsale-checkbox" />
+                <span className="text-sm">Marcar como promoção</span>
+              </label>
+              {form.on_sale ? (
+                <div className="max-w-xs space-y-1.5">
+                  <Label htmlFor="ebook-sale-price">Preço promocional (R$)</Label>
+                  <Input id="ebook-sale-price" type="number" step="0.01" min="0.01" max={form.price} value={form.sale_price ?? ""} onChange={(e) => set({ sale_price: e.target.value === "" ? null : Number(e.target.value) })} data-testid="ebook-form-sale-price-input" />
+                  <p className="text-xs text-muted-foreground">De {brl(Number(form.price) || 0)} por {form.sale_price ? brl(form.sale_price) : "—"}.</p>
+                </div>
+              ) : null}
+            </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setDialogOpen(false)} data-testid="ebook-form-cancel-button">
               Cancelar
             </Button>
-            <Button onClick={() => save.mutate()} disabled={save.isPending || form.title.trim().length < 2} data-testid="ebook-form-save-button">
+            <Button onClick={() => save.mutate()} disabled={save.isPending || form.title.trim().length < 2 || (form.on_sale && (!form.sale_price || form.sale_price <= 0 || form.sale_price >= Number(form.price)))} data-testid="ebook-form-save-button">
               {save.isPending ? "Salvando…" : "Salvar e-book"}
             </Button>
           </DialogFooter>
