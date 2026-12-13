@@ -5,7 +5,6 @@ import { Search, SearchX } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import EbookCard from "@/components/EbookCard";
 import { CATEGORIES } from "@/lib/categories";
-import { apiGet } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -51,7 +50,7 @@ export default function Loja() {
   })();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 md:py-20">
       <PageMeta
         title="Loja"
         description="Catálogo completo de e-books para toda a família: infantil, contos, valores, guias para pais e aventuras juvenis."
@@ -64,7 +63,7 @@ export default function Loja() {
         </p>
       </div>
 
-      <div className="mt-10 flex flex-col gap-4">
+      <div className="mt-8 flex flex-col gap-4 sm:mt-10">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
@@ -119,13 +118,13 @@ export default function Loja() {
           </p>
         </div>
       ) : (
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-2 xl:grid-cols-2" data-testid="store-grid">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6" data-testid="store-grid">
           {data
             ? filtered.map((ebook) => <EbookCard key={ebook.id} ebook={ebook} />)
             : [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-                <div key={i} className="animate-pulse rounded-2xl bg-card">
-                  <div className="aspect-[2/3] rounded-t-2xl bg-stone-200" />
-                  <div className="space-y-2 p-4">
+                <div key={i} className="animate-pulse overflow-hidden rounded-xl bg-card sm:rounded-2xl">
+                  <div className="aspect-[2/3] bg-stone-200" />
+                  <div className="space-y-2 p-3 sm:p-4">
                     <div className="h-3 w-1/3 rounded bg-stone-200" />
                     <div className="h-4 w-3/4 rounded bg-stone-200" />
                   </div>
