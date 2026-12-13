@@ -334,7 +334,7 @@ export default function EbookManager() {
                 <div className="max-w-xs space-y-1.5">
                   <Label htmlFor="ebook-sale-price">Preço promocional (R$)</Label>
                   <Input id="ebook-sale-price" type="number" step="0.01" min="0.01" max={form.price} value={form.sale_price ?? ""} onChange={(e) => set({ sale_price: e.target.value === "" ? null : Number(e.target.value) })} data-testid="ebook-form-sale-price-input" />
-                  <p className="text-xs text-muted-foreground">De {brl(Number(form.price) || 0)} por {form.sale_price ? brl(form.sale_price) : "—"}.</p>
+                  <p className="text-xs text-muted-foreground">De {brl(Number(form.price) || 0)} por {form.sale_price ? brl(form.sale_price) : "—"}. Atualize também o valor no checkout do provedor de pagamento para cobrar o preço promocional.</p>
                 </div>
               ) : null}
             </div>
