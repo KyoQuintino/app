@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState } from "react";\nimport { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Gift, Package, Sparkles } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
@@ -7,7 +7,7 @@ import TrustBadges from "@/components/TrustBadges";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { brl } from "@/lib/format";
+import { brl } from "@/lib/format";\nimport { apiGet } from "@/lib/api";
 import type { Ebook } from "@/lib/types";
 import { PUBLIC_EBOOKS } from "@/lib/publicCatalog";
 import { getEbookCover } from "@/lib/ebookCovers";
@@ -40,7 +40,7 @@ export default function Vitrine() {
   const [quickview, setQuickview] = useState<Ebook | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
 
-  const featured = PUBLIC_EBOOKS.filter((ebook) => ebook.featured);
+  const { data: catalog = PUBLIC_EBOOKS } = useQuery({ queryKey: ["ebooks"], queryFn: async () => { try { const items = await apiGet<Ebook[]>("/ebooks"); return items.length ? items : PUBLIC_EBOOKS; } catch { return PUBLIC_EBOOKS; } } });\n  const featured = catalog.filter((ebook) => ebook.featured);
 
   const scrollBy = (dir: number) => {
     carouselRef.current?.scrollBy({ left: dir * 340, behavior: "smooth" });
@@ -99,7 +99,7 @@ export default function Vitrine() {
                 <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{ebook.category}</p>
                 <h3 className="font-heading text-xl leading-snug">{ebook.title}</h3>
                 <p className="text-sm text-muted-foreground">{ebook.author}</p>
-                <p className="mt-auto pt-2 font-heading text-2xl">{brl(ebook.price)}</p>
+                <p className="mt-auto pt-2 font-heading text-2xl">{ebook.on_sale && ebook.sale_price != null && ebook.sale_price < ebook.price ? <><span className="mr-2 text-base text-white/60 line-through">{brl(ebook.price)}</span><span className="text-primary">{brl(ebook.sale_price)}</span></> : brl(ebook.price)}</p>
                 <div className="flex gap-2 pt-1">
                   <Button size="sm" variant="outline" className="flex-1" onClick={() => setQuickview(ebook)} data-testid={`vitrine-quickview-${ebook.id}`}>
                     Compra rápida
