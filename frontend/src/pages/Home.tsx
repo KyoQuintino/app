@@ -162,7 +162,7 @@ export default function Home() {
               <ArrowRight className="size-4" aria-hidden />
             </Link>
           </motion.div>
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-2">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-6">
             {(featured.data ?? []).slice(0, 4).map((ebook) => (
               <EbookCard key={ebook.id} ebook={ebook} />
             ))}
