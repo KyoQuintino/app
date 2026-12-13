@@ -28,6 +28,8 @@ class Ebook(BaseModel):
     cover_url: str = ""
     hotmart_url: str = ""
     featured: bool = False
+    on_sale: bool = False
+    sale_price: float | None = Field(default=None, ge=0)
     views: int = 0
     clicks: int = 0
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -46,6 +48,8 @@ class EbookCreate(BaseModel):
     cover_url: str = ""
     hotmart_url: str = ""
     featured: bool = False
+    on_sale: bool = False
+    sale_price: float | None = Field(default=None, ge=0)
 
 
 class EbookUpdate(BaseModel):
@@ -61,6 +65,8 @@ class EbookUpdate(BaseModel):
     cover_url: str | None = None
     hotmart_url: str | None = None
     featured: bool | None = None
+    on_sale: bool | None = None
+    sale_price: float | None = None
 
 
 def ebook_from_doc(doc: dict) -> Ebook:
