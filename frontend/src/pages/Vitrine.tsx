@@ -168,7 +168,7 @@ export default function Vitrine() {
                 <p className="text-sm text-muted-foreground">
                   {quickview.author} · {quickview.age_range || "Todas as idades"}
                 </p>
-                <p className="font-heading text-3xl">{brl(quickview.price)}</p>
+                <p className="font-heading text-3xl">{quickview.on_sale && quickview.sale_price != null && quickview.sale_price < quickview.price ? <><span className="mr-2 text-lg text-muted-foreground line-through">{brl(quickview.price)}</span>{brl(quickview.sale_price)}</> : brl(quickview.price)}</p>
                 <div className="space-y-3 pt-1">
                   <CheckoutButton ebook={quickview} label="Garantir Meu E-book" className="w-full" />
                   <TrustBadges />
