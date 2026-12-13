@@ -163,6 +163,28 @@ export default function EbookManager() {
         </div>
       </div>
 
+      <div className="space-y-3 md:hidden">
+        {(ebooks ?? []).map((ebook) => (
+          <article key={ebook.id} className="flex items-center gap-3 rounded-xl border border-stone-200 bg-card p-3" data-testid={`painel-ebook-mobile-${ebook.id}`}>
+            {ebook.cover_url ? <img src={ebook.cover_url} alt="" className="h-20 w-14 shrink-0 rounded-md object-cover" /> : <div className="h-20 w-14 shrink-0 rounded-md bg-secondary" />}
+            <div className="min-w-0 flex-1">
+              <p className="font-medium leading-snug">{ebook.title}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{brl(ebook.price)}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <Button size="sm" onClick={() => openEdit(ebook)} data-testid={`painel-edit-mobile-${ebook.id}`} className="gap-1.5">
+                  <Pencil className="size-4" aria-hidden /> Editar
+                </Button>
+                <Button size="sm" variant="outline" onClick={() => setDeleteTarget(ebook)} data-testid={`painel-delete-mobile-${ebook.id}`} className="gap-1.5">
+                  <Trash2 className="size-4" aria-hidden /> Excluir
+                </Button>
+              </div>
+            </div>
+          </article>
+        ))}
+        {(ebooks ?? []).length === 0 ? <p className="rounded-xl border p-4 text-sm text-muted-foreground">Nenhum e-book encontrado.</p> : null}
+      </div>
+
+      <div className="hidden md:block">
       <Table>
         <TableHeader>
           <TableRow>
@@ -218,6 +240,7 @@ export default function EbookManager() {
           ))}
         </TableBody>
       </Table>
+      </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-2xl" data-testid="painel-ebook-dialog">
