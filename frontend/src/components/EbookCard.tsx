@@ -5,7 +5,7 @@ import { brl } from "@/lib/format";
 import type { Ebook } from "@/lib/types";
 import { getEbookCover } from "@/lib/ebookCovers";
 
-// Catalog card: cover, category, title, price — links to the product detail page.
+// Catalog card: compact and readable in a two-column grid on every screen size.
 export default function EbookCard({ ebook }: { ebook: Ebook }) {
   const cover = getEbookCover(ebook.title, ebook.cover_url);
 
@@ -13,9 +13,9 @@ export default function EbookCard({ ebook }: { ebook: Ebook }) {
     <Link
       to={`/livro/${ebook.id}`}
       data-testid={`ebook-card-${ebook.id}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200/80 bg-card shadow-sm transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-lg"
+      className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-stone-200/80 bg-card shadow-sm transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-lg sm:rounded-2xl"
     >
-      <div className="relative aspect-[2/3] overflow-hidden bg-secondary">
+      <div className="relative aspect-[2/3] w-full overflow-hidden bg-secondary">
         {cover ? (
           <img
             src={cover}
@@ -24,25 +24,29 @@ export default function EbookCard({ ebook }: { ebook: Ebook }) {
             className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center font-heading text-lg text-muted-foreground">
+          <div className="flex h-full w-full items-center justify-center p-3 text-center font-heading text-sm text-muted-foreground sm:text-lg">
             {ebook.title}
           </div>
         )}
         {ebook.featured ? (
-          <Badge className="absolute left-3 top-3 shadow" variant="default">
+          <Badge className="absolute left-2 top-2 px-2 py-0.5 text-[10px] shadow sm:left-3 sm:top-3 sm:text-xs" variant="default">
             Destaque
           </Badge>
         ) : null}
       </div>
-      <div className="flex flex-1 flex-col gap-1 p-4">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{ebook.category}</p>
-        <h3 className="font-heading text-lg leading-snug">{ebook.title}</h3>
-        <p className="text-sm text-muted-foreground">{ebook.author}</p>
-        <div className="mt-auto flex items-center justify-between pt-3">
-          <span className="text-lg font-semibold">{brl(ebook.price)}</span>
-          <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
+      <div className="flex min-w-0 flex-1 flex-col gap-1 p-3 sm:gap-1.5 sm:p-4">
+        <p className="truncate text-[9px] font-medium uppercase tracking-wider text-muted-foreground sm:text-[11px]">
+          {ebook.category}
+        </p>
+        <h3 className="line-clamp-2 min-h-[2.5rem] break-words font-heading text-sm leading-snug sm:min-h-[3.25rem] sm:text-lg">
+          {ebook.title}
+        </h3>
+        <p className="truncate text-xs text-muted-foreground sm:text-sm">{ebook.author}</p>
+        <div className="mt-auto flex min-w-0 items-center justify-between gap-1 pt-2 sm:pt-3">
+          <span className="whitespace-nowrap text-sm font-semibold sm:text-lg">{brl(ebook.price)}</span>
+          <span className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-medium text-primary sm:gap-1 sm:text-sm">
             Ver detalhes
-            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
+            <ArrowRight className="size-3 transition-transform duration-300 group-hover:translate-x-0.5 sm:size-4" aria-hidden />
           </span>
         </div>
       </div>
