@@ -10,7 +10,9 @@ from datetime import datetime
 import httpx
 
 CONNECTORS_BASE = (os.environ.get("INTEGRATION_PROXY_URL") or "").strip() or "https://integrations.emergentagent.com"
-EMERGENT_KEY = os.environ["EMERGENT_LLM_KEY"]
+# A chave é opcional para o site iniciar. Só operações de integrações conectadas
+# precisam dela; sua ausência não pode impedir login nem derrubar a API inteira.
+EMERGENT_KEY = (os.environ.get("EMERGENT_LLM_KEY") or "").strip()
 _tokens: dict[str, tuple[str, float]] = {}
 
 
@@ -29,6 +31,8 @@ def _expiry(expires_at: str | None) -> float:
 
 
 async def provider_token(connection_id: str, fresh: bool = False) -> str:
+    if not EMERGENT_KEY:
+        raise ConnectorError("integration_not_configured", "Integrações externas não estão configuradas neste ambiente")
     token, expires = _tokens.get(connection_id, ("", 0.0))
     if token and not fresh and time.time() < expires - 60:
         return token
