@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Search, SearchX } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import EbookCard from "@/components/EbookCard";
+import { apiGet } from "@/lib/api";
 import { CATEGORIES } from "@/lib/categories";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
