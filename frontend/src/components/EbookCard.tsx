@@ -28,7 +28,7 @@ export default function EbookCard({ ebook }: { ebook: Ebook }) {
             {ebook.title}
           </div>
         )}
-        {ebook.featured ? (
+        {ebook.on_sale && ebook.sale_price != null && ebook.sale_price < ebook.price ? <Badge className="absolute right-2 top-2 px-2 py-0.5 text-[10px] shadow sm:right-3 sm:top-3 sm:text-xs" variant="destructive">Oferta</Badge> : null}\n        {ebook.featured ? (
           <Badge className="absolute left-2 top-2 px-2 py-0.5 text-[10px] shadow sm:left-3 sm:top-3 sm:text-xs" variant="default">
             Destaque
           </Badge>
@@ -43,7 +43,14 @@ export default function EbookCard({ ebook }: { ebook: Ebook }) {
         </h3>
         <p className="truncate text-xs text-muted-foreground sm:text-sm">{ebook.author}</p>
         <div className="mt-auto flex min-w-0 items-center justify-between gap-1 pt-2 sm:pt-3">
-          <span className="whitespace-nowrap text-sm font-semibold sm:text-lg">{brl(ebook.price)}</span>
+          <span className="flex flex-col whitespace-nowrap">
+            {ebook.on_sale && ebook.sale_price != null && ebook.sale_price < ebook.price ? (
+              <>
+                <span className="text-[10px] text-muted-foreground line-through sm:text-xs">{brl(ebook.price)}</span>
+                <span className="text-sm font-bold text-primary sm:text-lg">{brl(ebook.sale_price)}</span>
+              </>
+            ) : <span className="text-sm font-semibold sm:text-lg">{brl(ebook.price)}</span>}
+          </span>
           <span className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-medium text-primary sm:gap-1 sm:text-sm">
             Ver detalhes
             <ArrowRight className="size-3 transition-transform duration-300 group-hover:translate-x-0.5 sm:size-4" aria-hidden />
