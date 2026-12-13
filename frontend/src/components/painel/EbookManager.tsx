@@ -36,7 +36,12 @@ const emptyForm = {
 export default function EbookManager() {
   const getToken = async () => null;
   const queryClient = useQueryClient();
-  const { data: ebooks } = useQuery({ queryKey: ["ebooks"], queryFn: () => apiGet<Ebook[]>("/ebooks") });
+  const { data: ebooks, isLoading: ebooksLoading, isError: ebooksError, refetch: refetchEbooks } = useQuery({
+    queryKey: ["ebooks"],
+    queryFn: () => apiGet<Ebook[]>("/ebooks"),
+    retry: 2,
+    refetchOnWindowFocus: true,
+  });
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<Ebook | null>(null);
@@ -167,6 +172,15 @@ export default function EbookManager() {
         </div>
       </div>
 
+      {ebooksLoading ? (
+        <p role="status" className="rounded-xl border p-4 text-sm text-muted-foreground">Carregando e-books…</p>
+      ) : ebooksError ? (
+        <div role="alert" className="flex flex-col gap-3 rounded-xl border border-destructive/30 p-4 text-sm">
+          <p>Não foi possível carregar o catálogo. A API não respondeu corretamente; isso não significa que seus e-books foram apagados.</p>
+          <div><Button variant="outline" size="sm" onClick={() => refetchEbooks()}>Tentar novamente</Button></div>
+        </div>
+      ) : (
+      <>
       <div className="space-y-3 md:hidden">
         {(ebooks ?? []).map((ebook) => (
           <article key={ebook.id} className="flex items-center gap-3 rounded-xl border border-stone-200 bg-card p-3" data-testid={`painel-ebook-mobile-${ebook.id}`}>
@@ -245,6 +259,8 @@ export default function EbookManager() {
         </TableBody>
       </Table>
       </div>
+      </>
+      )}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-2xl" data-testid="painel-ebook-dialog">
