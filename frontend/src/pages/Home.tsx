@@ -28,7 +28,7 @@ const fadeUp = {
 export default function Home() {
   const featured = useQuery({
     queryKey: ["ebooks", { destaque: true }],
-    queryFn: async () => PUBLIC_EBOOKS.filter((book) => book.featured),
+    queryFn: async () => { try { const items = await apiGet<Ebook[]>("/ebooks"); return (items.length ? items : PUBLIC_EBOOKS).filter((book) => book.featured); } catch { return PUBLIC_EBOOKS.filter((book) => book.featured); } },
   });
   const testimonials = useQuery({
     queryKey: ["testimonials"],
