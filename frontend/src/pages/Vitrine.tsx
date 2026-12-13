@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";\nimport { useQuery } from "@tanstack/react-query";
+import { useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Gift, Package, Sparkles } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
