@@ -28,7 +28,8 @@ export default function EbookCard({ ebook }: { ebook: Ebook }) {
             {ebook.title}
           </div>
         )}
-        {ebook.on_sale && ebook.sale_price != null && ebook.sale_price < ebook.price ? <Badge className="absolute right-2 top-2 px-2 py-0.5 text-[10px] shadow sm:right-3 sm:top-3 sm:text-xs" variant="destructive">Oferta</Badge> : null}\n        {ebook.featured ? (
+        {ebook.on_sale && ebook.sale_price != null && ebook.sale_price < ebook.price ? <Badge className="absolute right-2 top-2 px-2 py-0.5 text-[10px] shadow sm:right-3 sm:top-3 sm:text-xs" variant="destructive">Oferta</Badge> : null}
+        {ebook.featured ? (
           <Badge className="absolute left-2 top-2 px-2 py-0.5 text-[10px] shadow sm:left-3 sm:top-3 sm:text-xs" variant="default">
             Destaque
           </Badge>
