@@ -15,8 +15,8 @@ export interface Ebook {
   cover_url: string;
   hotmart_url: string;
   featured: boolean;
-  on_sale: boolean;
-  sale_price: number | null;
+  on_sale?: boolean;
+  sale_price?: number | null;
   views: number;
   clicks: number;
   created_at: string;
