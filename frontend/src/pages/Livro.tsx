@@ -19,9 +19,13 @@ export default function Livro() {
   const { data: ebook, isError, error } = useQuery({
     queryKey: ["ebook", id],
     queryFn: async () => {
-      const local = PUBLIC_EBOOKS.find((book) => book.id === id);
-      if (local) return local;
-      return await apiGet<Ebook>(`/ebooks/${id}`);
+      try {
+        return await apiGet<Ebook>(`/ebooks/${id}`);
+      } catch {
+        const local = PUBLIC_EBOOKS.find((book) => book.id === id);
+        if (local) return local;
+        throw new Error("E-book não encontrado");
+      }
     },
     retry: false,
   });
