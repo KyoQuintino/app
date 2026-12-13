@@ -28,7 +28,7 @@ export default function Livro() {
 
   const { data: all } = useQuery({
     queryKey: ["ebooks"],
-    queryFn: async () => PUBLIC_EBOOKS,
+    queryFn: async () => { try { const items = await apiGet<Ebook[]>("/ebooks"); return items.length ? items : PUBLIC_EBOOKS; } catch { return PUBLIC_EBOOKS; } },
   });
 
   if (isError && error instanceof ApiError && error.status === 404) {
@@ -123,10 +123,10 @@ export default function Livro() {
               <div>
                 <p className="text-sm text-muted-foreground">E-book em {ebook.file_format}</p>
                 <p className="font-heading text-4xl" data-testid="livro-price">
-                  {brl(ebook.price)}
+                  {ebook.on_sale && ebook.sale_price != null && ebook.sale_price < ebook.price ? <><span className="mr-2 text-xl text-muted-foreground line-through">{brl(ebook.price)}</span>{brl(ebook.sale_price)}</> : brl(ebook.price)}
                 </p>
               </div>
-              {ebook.featured ? <Badge>Mais desejado</Badge> : null}
+              {ebook.on_sale && ebook.sale_price != null && ebook.sale_price < ebook.price ? <Badge variant="destructive">Em promoção</Badge> : ebook.featured ? <Badge>Mais desejado</Badge> : null}
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <CheckoutButton
