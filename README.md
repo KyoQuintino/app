@@ -34,6 +34,12 @@ frontend code always calls a **relative** path — `apiGet("/status")` →
 (via the Vite proxy) and in production (once both are served behind a single
 origin).
 
+## Fly.io deployment
+
+Pushes to `main` that change `backend/**` or the deployment workflow trigger the
+`Deploy backend to Fly.io` GitHub Actions workflow. Configure `FLY_API_TOKEN`
+as a repository Actions secret with write access to the `app-avki-api` Fly.io app.
+
 ## Backend
 
 FastAPI, async throughout. `python` is the app venv interpreter
