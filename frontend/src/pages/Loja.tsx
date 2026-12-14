@@ -138,17 +138,9 @@ export default function Loja() {
         </div>
       ) : (
         <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6" data-testid="store-grid">
-          {data
-            ? filtered.map((ebook) => <EbookCard key={ebook.id} ebook={ebook} />)
-            : [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-                <div key={i} className="animate-pulse overflow-hidden rounded-xl bg-card sm:rounded-2xl">
-                  <div className="aspect-[2/3] bg-stone-200" />
-                  <div className="space-y-2 p-3 sm:p-4">
-                    <div className="h-3 w-1/3 rounded bg-stone-200" />
-                    <div className="h-4 w-3/4 rounded bg-stone-200" />
-                  </div>
-                </div>
-              ))}
+          {filtered.map((ebook) => (
+            <EbookCard key={ebook.id} ebook={ebook} />
+          ))}
         </div>
       )}
     </div>
