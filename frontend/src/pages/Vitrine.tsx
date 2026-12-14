@@ -20,7 +20,7 @@ const BUNDLES = [
     title: "Início na Leitura",
     price: "R$ 49,90",
     text: "Três e-books infantis para criar o ritual da história antes de dormir.",
-    categoria: "Infantil (0-5)",
+    categoria: "Família e Educação",
   },
   {
     icon: Gift,
@@ -34,7 +34,7 @@ const BUNDLES = [
     title: "Pais Primeiro",
     price: "R$ 59,90",
     text: "Guias práticos para transformar a leitura em rotina de conexão.",
-    categoria: "Guia para Pais",
+    categoria: "Família e Educação",
   },
 ];
 
