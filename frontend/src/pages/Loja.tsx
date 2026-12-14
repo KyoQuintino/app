@@ -29,6 +29,7 @@ export default function Loja() {
     // Mostra o catálogo local imediatamente; a API atualiza em segundo plano.
     // Assim a vitrine não fica presa nos skeletons quando a API demora.
     initialData: PUBLIC_EBOOKS,
+    placeholderData: PUBLIC_EBOOKS,
     staleTime: 5 * 60 * 1000,
     queryFn: async () => {
       try {
@@ -40,8 +41,10 @@ export default function Loja() {
     },
   });
 
+  const catalog = data?.length ? data : PUBLIC_EBOOKS;
+
   const filtered = (() => {
-    let list = [...(data ?? [])];
+    let list = [...catalog];
     if (categoria !== "todos") list = list.filter((e) => getCategoryGroup(e.category) === categoria);
     const term = q.trim().toLowerCase();
     if (term) {
@@ -125,7 +128,7 @@ export default function Loja() {
         </div>
       </div>
 
-      {filtered.length === 0 && data ? (
+      {filtered.length === 0 ? (
         <div className="mt-12 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-stone-300 p-12 text-center" data-testid="store-empty">
           <SearchX className="size-8 text-muted-foreground" aria-hidden />
           <p className="font-heading text-lg font-semibold">Nenhum e-book encontrado</p>
