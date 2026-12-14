@@ -20,7 +20,11 @@ export class ApiError extends Error {
 
 type JsonBody = unknown;
 
+const REQUEST_TIMEOUT_MS = 15_000;
+
 async function request<T>(method: string, path: string, body?: JsonBody, token?: string): Promise<T> {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   // Clerk's __session cookie rides along automatically; the Bearer header is the
   // belt-and-suspenders path for browsers that withhold cookies in iframes.
   const headers: Record<string, string> = {};
@@ -32,7 +36,8 @@ async function request<T>(method: string, path: string, body?: JsonBody, token?:
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
     credentials: "same-origin",
-  });
+    signal: controller.signal,
+  }).finally(() => window.clearTimeout(timeout));
 
   // FastAPI reports request-validation failures as 422 with a {detail: [...]} body.
   if (!res.ok) {
