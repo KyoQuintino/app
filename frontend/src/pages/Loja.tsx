@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Search, SearchX } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import EbookCard from "@/components/EbookCard";
 import { apiGet } from "@/lib/api";
-import { CATEGORIES } from "@/lib/categories";
+import { CATEGORIES, getCategoryGroup } from "@/lib/categories";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -17,6 +17,10 @@ type Sort = "relevancia" | "preco-asc" | "preco-desc" | "titulo";
 export default function Loja() {
   const [params] = useSearchParams();
   const [categoria, setCategoria] = useState(params.get("categoria") ?? "todos");
+
+  useEffect(() => {
+    setCategoria(params.get("categoria") ?? "todos");
+  }, [params]);
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("titulo");
 
@@ -27,7 +31,7 @@ export default function Loja() {
 
   const filtered = (() => {
     let list = [...(data ?? [])];
-    if (categoria !== "todos") list = list.filter((e) => e.category === categoria);
+    if (categoria !== "todos") list = list.filter((e) => getCategoryGroup(e.category) === categoria);
     const term = q.trim().toLowerCase();
     if (term) {
       list = list.filter((e) =>
