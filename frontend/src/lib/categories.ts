@@ -1,10 +1,23 @@
-import { Baby, BookOpen, Compass, Heart, Users, type LucideIcon } from "lucide-react";
+import { BookOpen, BriefcaseBusiness, Brain, Heart, MessageCircle, Users, type LucideIcon } from "lucide-react";
 
-// Espelha as categorias do catálogo (backend/models/ebook.py CATEGORIES).
+// Grupos editoriais alinhados às categorias reais do catálogo público.
 export const CATEGORIES: { name: string; icon: LucideIcon; blurb: string }[] = [
-  { name: "Infantil (0-5)", icon: Baby, blurb: "Primeiras histórias para ler em voz alta" },
-  { name: "Contos (6-10)", icon: BookOpen, blurb: "Contos curtos para leitores em formação" },
-  { name: "Valores & Família", icon: Heart, blurb: "Afeto, memória e histórias de família" },
-  { name: "Guia para Pais", icon: Users, blurb: "Apoio prático para a rotina de leitura" },
-  { name: "Aventuras Juvenis", icon: Compass, blurb: "Mistérios e fantasia para os maiores" },
+  { name: "Família e Educação", icon: Users, blurb: "Leituras para aproximar gerações e apoiar a família" },
+  { name: "Fé e Espiritualidade", icon: Heart, blurb: "Reflexões, estudos bíblicos e devocionais" },
+  { name: "Desenvolvimento Pessoal", icon: Brain, blurb: "Autoconhecimento, foco, coragem e propósito" },
+  { name: "Bem-estar e Hábitos", icon: BookOpen, blurb: "Ideias práticas para uma rotina mais consciente" },
+  { name: "Comunicação e Liderança", icon: MessageCircle, blurb: "Relações humanas, estratégia e liderança" },
+  { name: "Trabalho e Empreendedorismo", icon: BriefcaseBusiness, blurb: "Organização, trabalho e novas oportunidades" },
 ];
+
+export function getCategoryGroup(category: string): string {
+  const value = category.toLocaleLowerCase("pt-BR");
+
+  if (/família|infância|pais|crianç|casamento|educação/.test(value)) return "Família e Educação";
+  if (/fé|crist|bíbl|devocional|espiritual|oração|sabedoria/.test(value)) return "Fé e Espiritualidade";
+  if (/bem-estar|hábitos naturais|saúde|detox|sucos/.test(value)) return "Bem-estar e Hábitos";
+  if (/comunicação|linguagem corporal|relações humanas|liderança|estratégia|filosofia|história das ideias|networking/.test(value)) return "Comunicação e Liderança";
+  if (/renda extra|empreendedorismo|trabalho|prosperidade|organização pessoal/.test(value)) return "Trabalho e Empreendedorismo";
+
+  return "Desenvolvimento Pessoal";
+}
