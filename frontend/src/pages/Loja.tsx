@@ -26,7 +26,18 @@ export default function Loja() {
 
   const { data } = useQuery({
     queryKey: ["ebooks"],
-    queryFn: async () => { try { const items = await apiGet<Ebook[]>("/ebooks"); return items.length ? items : PUBLIC_EBOOKS; } catch { return PUBLIC_EBOOKS; } },
+    // Mostra o catálogo local imediatamente; a API atualiza em segundo plano.
+    // Assim a vitrine não fica presa nos skeletons quando a API demora.
+    initialData: PUBLIC_EBOOKS,
+    staleTime: 5 * 60 * 1000,
+    queryFn: async () => {
+      try {
+        const items = await apiGet<Ebook[]>("/ebooks");
+        return items.length ? items : PUBLIC_EBOOKS;
+      } catch {
+        return PUBLIC_EBOOKS;
+      }
+    },
   });
 
   const filtered = (() => {
