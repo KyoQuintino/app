@@ -1,7 +1,5 @@
-# Emergent integration SDK and its private LiteLLM wheel
---extra-index-url https://d33sy5i8bnduwe.cloudfront.net/simple/
-litellm @ https://customer-assets.emergentagent.com/internal-asset/library/litellm-1.80.0-py3-none-any.whl
-emergentintegrations==0.2.2
+# AI integration
+litellm==1.80.0
 
 # Runtime dependencies used by the FastAPI application
 fastapi==0.141.1

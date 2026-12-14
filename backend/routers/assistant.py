@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
-from emergentintegrations.llm.chat import LlmChat, StreamDone, TextDelta, UserMessage
+from litellm import acompletion
 
 from lib.db import db
 from models.ebook import ebook_from_doc
@@ -17,8 +17,7 @@ from models.site import ChatIn
 
 router = APIRouter()
 
-MODEL_PROVIDER = "openai"
-MODEL_NAME = "gpt-5.2"
+MODEL_NAME = "openai/gpt-5.2"
 
 SYSTEM_BASE = """Você é o Assistente de Leitura Familiar da loja "E-book para toda família", uma livraria digital brasileira de e-books para famílias.
 
@@ -131,21 +130,24 @@ async def assistant_chat(body: ChatIn):
     docs = await db.ebooks.find({}, {"_id": 0}).to_list(200)
     system_message = SYSTEM_BASE + (_catalog_block(docs) or "(catálogo temporariamente vazio)")
 
-    chat = LlmChat(
-        api_key=os.environ["EMERGENT_LLM_KEY"],
-        session_id=body.session_id,
-        system_message=system_message,
-    ).with_model(MODEL_PROVIDER, MODEL_NAME)
-
     async def event_stream():
         parts: list[str] = []
         try:
-            async for event in chat.stream_message(UserMessage(text=body.message)):
-                if isinstance(event, TextDelta):
-                    parts.append(event.content)
-                    yield _sse({"type": "delta", "content": event.content})
-                elif isinstance(event, StreamDone):
-                    break
+            response = await acompletion(
+                model=MODEL_NAME,
+                api_key=os.environ["EMERGENT_LLM_KEY"],
+                messages=[
+                    {"role": "system", "content": system_message},
+                    {"role": "user", "content": body.message},
+                ],
+                stream=True,
+            )
+            async for chunk in response:
+                delta = chunk.choices[0].delta
+                content = getattr(delta, "content", None)
+                if content:
+                    parts.append(content)
+                    yield _sse({"type": "delta", "content": content})
         except Exception:
             yield _sse({
                 "type": "error",
