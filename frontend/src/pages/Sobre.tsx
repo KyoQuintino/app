@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { ArrowRight, BookOpen, Heart, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import PageMeta from "@/components/PageMeta";
+import { PUBLIC_EBOOKS } from "@/lib/publicCatalog";
 
 const MISSION_IMG =
   "https://images.unsplash.com/photo-1543556153-663aaf154a81?crop=entropy&cs=srgb&fm=jpg&q=85";
@@ -68,18 +69,18 @@ export default function Sobre() {
               Trabalhamos com autores e educadores brasileiros, priorizando histórias que respeitam a infância,
               celebram a diversidade das famílias e cabem no orçamento de uma livraria de bolso digital.
             </p>
-            <div className="flex gap-8 pt-2">
+            <div className="grid grid-cols-3 gap-4 border-t border-stone-200 pt-5">
               <div>
-                <p className="font-heading text-3xl text-primary">+2.500</p>
-                <p className="text-sm text-muted-foreground">famílias leitoras</p>
+                <p className="font-heading text-3xl text-primary">{PUBLIC_EBOOKS.length}</p>
+                <p className="text-sm text-muted-foreground">e-books no catálogo</p>
               </div>
               <div>
-                <p className="font-heading text-3xl text-primary">10</p>
-                <p className="text-sm text-muted-foreground">títulos na coleção</p>
+                <p className="font-heading text-3xl text-primary">{new Set(PUBLIC_EBOOKS.map((book) => book.category)).size}</p>
+                <p className="text-sm text-muted-foreground">temas para explorar</p>
               </div>
               <div>
-                <p className="font-heading text-3xl text-primary">4,9★</p>
-                <p className="text-sm text-muted-foreground">média de avaliação</p>
+                <p className="font-heading text-3xl text-primary">{[...new Set(PUBLIC_EBOOKS.map((book) => book.file_format))].join(" · ")}</p>
+                <p className="text-sm text-muted-foreground">formato disponível</p>
               </div>
             </div>
           </motion.div>
