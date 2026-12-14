@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -8,6 +9,7 @@ import { getEbookCover } from "@/lib/ebookCovers";
 // Catalog card: compact and readable in a two-column grid on every screen size.
 export default function EbookCard({ ebook }: { ebook: Ebook }) {
   const cover = getEbookCover(ebook.title, ebook.cover_url);
+  const [coverFailed, setCoverFailed] = useState(false);
 
   return (
     <Link
@@ -16,11 +18,13 @@ export default function EbookCard({ ebook }: { ebook: Ebook }) {
       className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-stone-200/80 bg-card shadow-sm transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-lg sm:rounded-2xl"
     >
       <div className="relative aspect-[2/3] w-full overflow-hidden bg-secondary">
-        {cover ? (
+        {cover && !coverFailed ? (
           <img
             src={cover}
             alt={`Capa do e-book ${ebook.title}`}
             loading="lazy"
+            decoding="async"
+            onError={() => setCoverFailed(true)}
             className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
         ) : (
