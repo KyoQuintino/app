@@ -924,7 +924,7 @@ export const PUBLIC_EBOOKS: Ebook[] = [
 ];
 
 
-const normalizeCatalogTitle = (value: string) => value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const normalizeCatalogTitle = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 // Mantém os itens locais publicados mesmo quando a API retorna um catálogo parcial.
 export function mergePublicCatalog(items: Ebook[]): Ebook[] {
