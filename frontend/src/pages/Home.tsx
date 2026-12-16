@@ -13,7 +13,7 @@ import { formatDate } from "@/lib/format";
 import { CATEGORIES } from "@/lib/categories";
 import type { Ebook, Novidade, Testimonial } from "@/lib/types";
 import { getEbookCover } from "@/lib/ebookCovers";
-import { PUBLIC_EBOOKS } from "@/lib/publicCatalog";
+import { mergePublicCatalog, PUBLIC_EBOOKS } from "@/lib/publicCatalog";
 
 const HERO_IMG =
   "https://images.unsplash.com/photo-1714646793075-6dbfc604e664?crop=entropy&cs=srgb&fm=jpg&q=85";
@@ -28,7 +28,7 @@ const fadeUp = {
 export default function Home() {
   const featured = useQuery({
     queryKey: ["ebooks", { destaque: true }],
-    queryFn: async () => { try { const items = await apiGet<Ebook[]>("/ebooks"); return (items.length ? items : PUBLIC_EBOOKS).filter((book) => book.featured); } catch { return PUBLIC_EBOOKS.filter((book) => book.featured); } },
+    queryFn: async () => { try { const items = await apiGet<Ebook[]>("/ebooks"); return (items.length ? mergePublicCatalog(items) : PUBLIC_EBOOKS).filter((book) => book.featured); } catch { return PUBLIC_EBOOKS.filter((book) => book.featured); } },
   });
   const testimonials = useQuery({
     queryKey: ["testimonials"],
