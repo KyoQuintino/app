@@ -16,14 +16,18 @@ import { mergePublicCatalog, PUBLIC_EBOOKS } from "@/lib/publicCatalog";
 export default function Livro() {
   const { id } = useParams<{ id: string }>();
 
+  const localEbook = PUBLIC_EBOOKS.find((book) => book.id === id);
   const { data: ebook, isError, error } = useQuery({
     queryKey: ["ebook", id],
+    // Mostra imediatamente o cadastro local; não deixa a página presa no skeleton
+    // enquanto a API tenta responder.
+    initialData: localEbook,
+    staleTime: 5 * 60 * 1000,
     queryFn: async () => {
       try {
         return await apiGet<Ebook>(`/ebooks/${id}`);
       } catch {
-        const local = PUBLIC_EBOOKS.find((book) => book.id === id);
-        if (local) return local;
+        if (localEbook) return localEbook;
         throw new Error("E-book não encontrado");
       }
     },
@@ -32,7 +36,16 @@ export default function Livro() {
 
   const { data: all } = useQuery({
     queryKey: ["ebooks"],
-    queryFn: async () => { try { const items = await apiGet<Ebook[]>("/ebooks"); return items.length ? mergePublicCatalog(items) : PUBLIC_EBOOKS; } catch { return PUBLIC_EBOOKS; } },
+    initialData: PUBLIC_EBOOKS,
+    staleTime: 5 * 60 * 1000,
+    queryFn: async () => {
+      try {
+        const items = await apiGet<Ebook[]>("/ebooks");
+        return items.length ? mergePublicCatalog(items) : PUBLIC_EBOOKS;
+      } catch {
+        return PUBLIC_EBOOKS;
+      }
+    },
   });
 
   if (isError && error instanceof ApiError && error.status === 404) {
