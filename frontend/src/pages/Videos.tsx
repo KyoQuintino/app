@@ -15,6 +15,16 @@ const videos: VideoItem[] = [
     url: "https://raw.githubusercontent.com/KyoQuintino/v-deos/main/viver_em_paz_reels_final.mp4",
     poster_url: "https://raw.githubusercontent.com/KyoQuintino/site-ebook-profissional-kaiooutlook/main/client/public/assets/vacuidar_2f64436f.webp",
   },
+  ...Array.from({ length: 6 }, (_, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    return {
+      id: `digitalquintino-video-${number}`,
+      title: `Vídeo ${number} — DigitalQuintino`,
+      description: "Assista a este conteúdo em vídeo da coleção DigitalQuintino.",
+      url: `https://raw.githubusercontent.com/KyoQuintino/videos/main/video_${number}.mp4`,
+      poster_url: "",
+    };
+  }),
 ];
 
 // Converte links do YouTube (watch, youtu.be, shorts) em URLs de embed.
