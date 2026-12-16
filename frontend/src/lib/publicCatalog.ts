@@ -902,5 +902,33 @@ export const PUBLIC_EBOOKS: Ebook[] = [
     "views": 0,
     "clicks": 0,
     "created_at": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "dq-perdao",
+    "title": "O Poder do Perdão",
+    "author": "DigitalQuintino",
+    "category": "DESENVOLVIMENTO PESSOAL",
+    "description": "Uma leitura para refletir sobre mágoas, limites, reconciliação e a possibilidade de seguir em frente com mais serenidade.",
+    "synopsis": "Descubra como o perdão pode ajudar você a deixar o peso do passado para trás, cultivar relações mais saudáveis e abrir espaço para uma vida com mais serenidade.",
+    "cover_url": "/covers/o-poder-do-perdao.svg",
+    "hotmart_url": "https://pay.hotmart.com/O108999319A",
+    "age_range": "Adultos",
+    "pages": 32,
+    "file_format": "PDF",
+    "price": 29.9,
+    "featured": true,
+    "views": 0,
+    "clicks": 0,
+    "created_at": "2026-12-16T00:00:00.000Z"
   }
 ];
+
+
+const normalizeCatalogTitle = (value: string) => value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+// Mantém os itens locais publicados mesmo quando a API retorna um catálogo parcial.
+export function mergePublicCatalog(items: Ebook[]): Ebook[] {
+  const titles = new Set(items.map((item) => normalizeCatalogTitle(item.title)));
+  const missing = PUBLIC_EBOOKS.filter((item) => !titles.has(normalizeCatalogTitle(item.title)));
+  return [...items, ...missing];
+}
