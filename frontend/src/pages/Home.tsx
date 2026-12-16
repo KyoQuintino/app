@@ -28,7 +28,18 @@ const fadeUp = {
 export default function Home() {
   const featured = useQuery({
     queryKey: ["ebooks", { destaque: true }],
-    queryFn: async () => { try { const items = await apiGet<Ebook[]>("/ebooks"); return (items.length ? mergePublicCatalog(items) : PUBLIC_EBOOKS).filter((book) => book.featured); } catch { return PUBLIC_EBOOKS.filter((book) => book.featured); } },
+    // Exibe os destaques locais imediatamente; a API atualiza em segundo plano.
+    initialData: PUBLIC_EBOOKS.filter((book) => book.featured),
+    placeholderData: PUBLIC_EBOOKS.filter((book) => book.featured),
+    staleTime: 5 * 60 * 1000,
+    queryFn: async () => {
+      try {
+        const items = await apiGet<Ebook[]>("/ebooks");
+        return (items.length ? mergePublicCatalog(items) : PUBLIC_EBOOKS).filter((book) => book.featured);
+      } catch {
+        return PUBLIC_EBOOKS.filter((book) => book.featured);
+      }
+    },
   });
   const testimonials = useQuery({
     queryKey: ["testimonials"],
