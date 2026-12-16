@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { brl } from "@/lib/format";
 import { apiGet } from "@/lib/api";
 import type { Ebook } from "@/lib/types";
-import { PUBLIC_EBOOKS } from "@/lib/publicCatalog";
+import { mergePublicCatalog, PUBLIC_EBOOKS } from "@/lib/publicCatalog";
 import { getEbookCover } from "@/lib/ebookCovers";
 
 const BUNDLES = [
@@ -42,7 +42,7 @@ export default function Vitrine() {
   const [quickview, setQuickview] = useState<Ebook | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
 
-  const { data: catalog = PUBLIC_EBOOKS } = useQuery({ queryKey: ["ebooks"], queryFn: async () => { try { const items = await apiGet<Ebook[]>("/ebooks"); return items.length ? items : PUBLIC_EBOOKS; } catch { return PUBLIC_EBOOKS; } } });
+  const { data: catalog = PUBLIC_EBOOKS } = useQuery({ queryKey: ["ebooks"], queryFn: async () => { try { const items = await apiGet<Ebook[]>("/ebooks"); return items.length ? mergePublicCatalog(items) : PUBLIC_EBOOKS; } catch { return PUBLIC_EBOOKS; } } });
   const featured = catalog.filter((ebook) => ebook.featured);
 
   const scrollBy = (dir: number) => {
