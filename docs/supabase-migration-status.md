@@ -46,3 +46,13 @@ No ambiente do frontend, configurar `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISH
 ## Limites desta etapa
 
 Não foi executado build/TypeScript pelo agente nesta alteração. Não foi executado `supabase db pull`, não foram alteradas tabelas remotas e não houve migração de dados. O site publicado e a branch principal permanecem intactos.
+
+## Adaptador de autenticação backend preparado
+
+- `backend/supabase_auth.py` adiciona validação de JWT Supabase via JWKS do projeto, verificando assinatura, emissor, audiência `authenticated` e expiração.
+- O adaptador aceita somente `Authorization: Bearer`; não confia em `user_metadata` para permissões administrativas.
+- `SUPABASE_URL` foi documentada em `backend/.env.example`.
+- **Ainda não está ligado às rotas existentes.** Clerk continua sendo o fluxo ativo e as permissões administrativas continuam sob o mecanismo atual. Isso evita bloquear usuários durante a transição.
+- O backend ainda não foi configurado com uma chave secreta Supabase nem com acesso administrativo ao banco. Não colocar service-role/secret em variáveis do frontend.
+
+Próximo passo técnico: definir a fonte de verdade de papéis em `profiles` e uma estratégia de associação das contas Clerk existentes com UUIDs Supabase, então adicionar testes e migrar uma rota protegida de cada vez.
