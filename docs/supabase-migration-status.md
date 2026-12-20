@@ -1,0 +1,48 @@
+# Migração gradual para Supabase — KyoQuintino/app
+
+Branch de trabalho: `migration/supabase`
+Projeto Supabase: `AVKI` (`qsneiuzrwrvaenpevcvm`)
+
+## Estado confirmado
+
+- O frontend já declara `@supabase/supabase-js` nas dependências.
+- O build Vite e o `tsc -b` foram executados pelo mantenedor no Termux; o build terminou com aviso de chunk acima de 500 kB, sem falha.
+- O backend ainda usa MongoDB/Motor em `backend/lib/db.py`.
+- A autenticação atual ainda usa Clerk em `backend/clerk_auth.py` e `backend/lib/roles.py`. A página administrativa tem ainda uma sessão administrativa própria.
+- O Supabase contém as tabelas `profiles`, `ebooks`, `ebook_files`, `purchases` e `reading_progress`; todas estão vazias na inspeção realizada.
+- O backend atual também depende de coleções Mongo que ainda não têm equivalentes no Supabase: `settings`, `contact_messages`, `chat_sessions`, `testimonials`, `users` e `status_checks`.
+- O bucket `ebook-files` é privado.
+- Não existem Edge Functions neste projeto.
+
+## O que foi preparado nesta etapa
+
+- `src/types/database.types.ts`: tipos gerados a partir do schema remoto atual.
+- `src/lib/supabase.ts`: cliente Supabase opcional, sem substituir a API nem o login existentes.
+- `.env.example`: nomes das variáveis públicas necessárias ao frontend.
+
+O cliente é opcional de propósito: sem as variáveis públicas, a aplicação continua no fluxo atual. Não foi feita troca de autenticação, alteração de rotas, migração de dados nem mudança no banco nesta etapa.
+
+## Diferenças que precisam ser resolvidas antes da troca
+
+1. **Identidade:** Clerk usa IDs próprios; Supabase Auth usa UUIDs em `auth.users`. É necessário planejar associação/migração de contas e recuperação de acesso sem atribuir compras à pessoa errada.
+2. **Catálogo:** o backend atual espera campos como `age_range`, `synopsis`, `file_format`, `price`, `hotmart_url`, `featured`, `views` e `clicks`. A tabela Supabase `ebooks` não contém todos esses campos e usa `price_cents` e `status`.
+3. **Painel e conteúdo:** settings, mensagens, chat, depoimentos e papéis de usuários ainda dependem do MongoDB.
+4. **Pagamentos:** confirmar o fluxo real de checkout/webhook e a fonte de verdade de compras antes de mudar qualquer gravação.
+5. **Arquivos:** manter o bucket privado e testar autorização de leitura para comprador e administrador.
+
+## Sequência segura
+
+1. Validar o cliente Supabase no frontend sem ativar login novo.
+2. Desenhar/aprovar o schema complementar e as políticas RLS para as coleções que faltam.
+3. Implementar autenticação Supabase no backend em modo compatível, preservando Clerk durante a transição.
+4. Migrar e reconciliar dados com contagens e IDs legados; não apagar o MongoDB.
+5. Testar catálogo, painel, permissões, compras e arquivos em preview.
+6. Só depois de aprovação explícita, ativar o novo fluxo e planejar desligamento do Clerk/MongoDB.
+
+## Variáveis
+
+No ambiente do frontend, configurar `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` usando a chave publishable do projeto. Nunca expor service-role, secret key, senha do banco ou segredo Stripe no frontend.
+
+## Limites desta etapa
+
+Não foi executado build/TypeScript pelo agente nesta alteração. Não foi executado `supabase db pull`, não foram alteradas tabelas remotas e não houve migração de dados. O site publicado e a branch principal permanecem intactos.
