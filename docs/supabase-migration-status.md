@@ -56,3 +56,10 @@ Não foi executado build/TypeScript pelo agente nesta alteração. Não foi exec
 - O backend ainda não foi configurado com uma chave secreta Supabase nem com acesso administrativo ao banco. Não colocar service-role/secret em variáveis do frontend.
 
 Próximo passo técnico: definir a fonte de verdade de papéis em `profiles` e uma estratégia de associação das contas Clerk existentes com UUIDs Supabase, então adicionar testes e migrar uma rota protegida de cada vez.
+
+## Continuação — testes e mapeamento
+
+- `backend/tests/test_supabase_auth.py` adiciona testes unitários sem rede para validar configuração ausente, exigência de Bearer token e parâmetros de validação de issuer/audience/algoritmos.
+- `docs/mongo-to-supabase-data-mapping.md` registra as coleções Mongo atuais, diferenças de schema e cuidados para IDs Clerk, UUIDs Supabase, papéis e preços em centavos.
+- O schema remoto foi apenas consultado em modo leitura nesta etapa. Não foram criadas tabelas, não houve alteração de dados e nenhuma rota foi redirecionada.
+- Os testes ainda precisam ser executados no ambiente do projeto. O adaptador continua isolado até os testes passarem e a estratégia de associação de contas ser aprovada.
