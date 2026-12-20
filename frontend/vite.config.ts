@@ -88,7 +88,34 @@ export default defineConfig(async () => {
         "tailwind-merge",
       ],
     },
-    server: {
+    build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id))
+            return "react-vendor";
+
+          if (id.includes("/@tanstack/"))
+            return "tanstack-vendor";
+
+          if (id.includes("/recharts/") || id.includes("/d3-"))
+            return "charts-vendor";
+
+          if (id.includes("/@radix-ui/") || id.includes("/@base-ui/"))
+            return "ui-vendor";
+
+          if (id.includes("/lucide-react/") || id.includes("/@icons-pack/"))
+            return "icons-vendor";
+
+          if (id.includes("/motion/"))
+            return "motion-vendor";
+        },
+      },
+    },
+  },
+  server: {
       host: true,
       port: 3000,
       allowedHosts: true,
