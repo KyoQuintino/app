@@ -63,3 +63,12 @@ Próximo passo técnico: definir a fonte de verdade de papéis em `profiles` e u
 - `docs/mongo-to-supabase-data-mapping.md` registra as coleções Mongo atuais, diferenças de schema e cuidados para IDs Clerk, UUIDs Supabase, papéis e preços em centavos.
 - O schema remoto foi apenas consultado em modo leitura nesta etapa. Não foram criadas tabelas, não houve alteração de dados e nenhuma rota foi redirecionada.
 - Os testes ainda precisam ser executados no ambiente do projeto. O adaptador continua isolado até os testes passarem e a estratégia de associação de contas ser aprovada.
+
+## Vinculação de identidades — primeira implementação isolada
+
+- `backend/account_linking.py` valida os dois tokens no backend: sessão Clerk e sessão Supabase.
+- Os identificadores são extraídos exclusivamente dos claims `sub` já verificados; e-mail não é usado como prova de identidade.
+- `backend/tests/test_account_linking.py` cobre ausência de token, subjects ausentes e retorno dos dois IDs verificados.
+- O helper não cria vínculo, não grava dados e não altera compras. Ainda não há endpoint exposto nem ativação por feature flag.
+- A persistência segura depende de uma tabela privada e operação transacional no Supabase, ainda não criada. Essa alteração de banco deve ser revisada antes de aplicar.
+- Os novos testes precisam ser executados no Termux; o agente não tem acesso ao terminal do aparelho e não pode afirmar que passaram.
