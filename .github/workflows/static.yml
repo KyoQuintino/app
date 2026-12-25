@@ -2,12 +2,12 @@ name: Validate frontend for Vercel
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "migration/supabase"]
     paths:
       - "frontend/**"
       - ".github/workflows/static.yml"
   pull_request:
-    branches: ["main"]
+    branches: ["main", "migration/supabase"]
     paths:
       - "frontend/**"
       - ".github/workflows/static.yml"
