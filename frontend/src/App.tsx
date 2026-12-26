@@ -31,6 +31,7 @@ export default function App() {
           <Route path="/faq" element={<Faq />} />
           <Route path="/contato" element={<Contato />} />
           <Route path="/painel" element={<Painel />} />
+          <Route path="/pagina/:slug" element={<div />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
         <Route path="/sign-in/*" element={<SignInPage />} />
