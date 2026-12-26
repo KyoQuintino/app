@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
+import { Analytics } from "@vercel/analytics/react";
 import SiteLayout from "@/components/layout/SiteLayout";
 import Home from "@/pages/Home";
 import Sobre from "@/pages/Sobre";
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="/sign-in/*" element={<SignInPage />} />
       </Routes>
       <Toaster position="bottom-right" richColors />
+      <Analytics />
     </>
   );
 }
