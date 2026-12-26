@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { apiGet } from "@/lib/api";
+import type { SiteSettings } from "@/lib/types";
 import { Link, NavLink } from "react-router-dom";
 import { BookOpenText, Lock, Menu, ShoppingBag } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -25,16 +28,19 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { data: settings } = useQuery({ queryKey: ["settings"], queryFn: () => apiGet<SiteSettings>("/settings"), retry: false, staleTime: 60_000 });
+  const brandName = settings?.site_brand?.name || "E-book para toda família";
+  const logoUrl = settings?.site_brand?.logo_url;
 
   return (
     <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-white/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link to="/" data-testid="header-brand-link" className="flex items-center gap-2.5">
           <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <BookOpenText className="size-5" aria-hidden />
+            {logoUrl ? <img src={logoUrl} alt="" className="size-9 rounded-lg object-contain" /> : <BookOpenText className="size-5" aria-hidden />}
           </span>
           <span className="font-heading text-base font-semibold leading-tight sm:text-lg">
-            E-book <span className="hidden sm:inline">para toda família</span>
+            {brandName}
           </span>
         </Link>
 
