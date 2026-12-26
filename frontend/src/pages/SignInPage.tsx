@@ -46,6 +46,7 @@ export default function SignInPage() {
           <div className="space-y-2"><label htmlFor="admin-password" className="text-sm font-medium">Senha</label><input id="admin-password" type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)} className="h-11 w-full rounded-md border bg-background px-3 text-sm" /></div>
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           <button type="submit" disabled={loading} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground disabled:opacity-60">{loading && <Loader2 className="size-4 animate-spin" />}{loading ? "Verificando…" : "Entrar"}</button>
+          <Link to="/reset-password" className="block text-right text-sm text-primary hover:underline">Esqueci minha senha</Link>
           <Link to="/" className="block text-center text-sm text-muted-foreground hover:underline">Voltar à loja</Link>
         </form>
       </div>
