@@ -14,6 +14,7 @@ import Faq from "@/pages/Faq";
 import Contato from "@/pages/Contato";
 import Painel from "@/pages/Painel";
 import SignInPage from "@/pages/SignInPage";
+import ResetPasswordPage from "@/pages/ResetPasswordPage";
 
 // One <Route> per page in src/pages; BrowserRouter already wraps this in main.tsx.
 export default function App() {
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
         <Route path="/sign-in/*" element={<SignInPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
       </Routes>
       <Toaster position="bottom-right" richColors />
       <Analytics />
