@@ -31,6 +31,7 @@ export default function Header() {
   const { data: settings } = useQuery({ queryKey: ["settings"], queryFn: () => apiGet<SiteSettings>("/settings"), retry: false, staleTime: 60_000 });
   const brandName = settings?.site_brand?.name || "E-book para toda família";
   const logoUrl = settings?.site_brand?.logo_url;
+  const siteLinks = [...NAV_LINKS, ...Object.entries(settings?.site_content ?? {}).filter(([path]) => path.startsWith("/pagina/")).map(([to, page]) => ({ to, label: page.title || to.split("/").pop() || "Página" }))];
 
   return (
     <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-white/85 backdrop-blur-xl">
@@ -45,7 +46,7 @@ export default function Header() {
         </Link>
 
         <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Navegação principal">
-          {NAV_LINKS.map((l) => (
+          {siteLinks.map((l) => (
             <NavLink key={l.to} to={l.to} className={linkClass} data-testid={`nav-link-${slug(l.label)}`}>
               {l.label}
             </NavLink>
@@ -88,7 +89,7 @@ export default function Header() {
             <SheetTitle className="text-left font-heading">Menu</SheetTitle>
           </SheetHeader>
           <nav className="flex flex-col gap-1 px-2" aria-label="Menu móvel">
-            {NAV_LINKS.map((l) => (
+            {siteLinks.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
