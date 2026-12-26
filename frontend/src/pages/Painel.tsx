@@ -10,6 +10,7 @@ import EbookManager from "@/components/painel/EbookManager";
 import MessagesPanel from "@/components/painel/MessagesPanel";
 import SettingsPanel from "@/components/painel/SettingsPanel";
 import UsersPanel from "@/components/painel/UsersPanel";
+import SiteEditor from "@/components/painel/SiteEditor";
 
 function StatCard({ icon: Icon, label, value, testId }: { icon: typeof Eye; label: string; value: number | string; testId: string }) {
   return (
@@ -83,6 +84,7 @@ export default function Painel() {
           <TabsTrigger value="mensagens" data-testid="painel-tab-mensagens">
             Mensagens{stats.data?.unread_messages ? ` (${stats.data.unread_messages})` : ""}
           </TabsTrigger>
+          <TabsTrigger value="editor" data-testid="painel-tab-editor">Editor do site</TabsTrigger>
           <TabsTrigger value="configuracoes" data-testid="painel-tab-configuracoes">
             Configurações
           </TabsTrigger>
@@ -110,6 +112,7 @@ export default function Painel() {
         <TabsContent value="mensagens" className="mt-6">
           <MessagesPanel />
         </TabsContent>
+        <TabsContent value="editor" className="mt-6"><SiteEditor /></TabsContent>
         <TabsContent value="configuracoes" className="mt-6">
           <SettingsPanel />
         </TabsContent>
