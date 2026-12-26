@@ -18,6 +18,13 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from requests.adapters import HTTPAdapter
 from starlette.concurrency import run_in_threadpool
 from urllib3.util.retry import Retry
+from passlib.context import CryptContext
+import httpx
+
+try:
+    from backend.lib.db import db
+except ModuleNotFoundError:
+    from lib.db import db
 
 CLERK_FRONTEND_API = "https://frontend-api.clerk.dev"
 CLERK_BACKEND_API = "https://api.clerk.com/v1"
@@ -143,6 +150,18 @@ class AdminLoginBody(BaseModel):
     password: str
 
 
+class PasswordResetRequest(BaseModel):
+    email: EmailStr
+
+
+class PasswordResetComplete(BaseModel):
+    token: str
+    password: str
+
+
+_passwords = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+
 _ADMIN_EMAIL = "markyoquintino@gmail.com"
 _ADMIN_COOKIE = "dq_admin_session"
 _SESSION_TTL = 12 * 60 * 60
@@ -178,13 +197,30 @@ def read_admin_session(request: Request) -> dict | None:
         return None
 
 
+async def _admin_password_hash() -> str:
+    record = await db["admin_auth"].find_one({"_id": "primary"})
+    if record and record.get("password_hash"):
+        return record["password_hash"]
+    configured = os.environ.get("ADMIN_PASSWORD", "")
+    if not configured:
+        return ""
+    password_hash = _passwords.hash(configured)
+    await db["admin_auth"].update_one(
+        {"_id": "primary"},
+        {"$setOnInsert": {"password_hash": password_hash}},
+        upsert=True,
+    )
+    record = await db["admin_auth"].find_one({"_id": "primary"})
+    return record.get("password_hash", password_hash)
+
+
 @clerk_router.post("/admin-auth/login")
-def admin_login(body: AdminLoginBody, response: Response):
-    configured_password = os.environ.get("ADMIN_PASSWORD", "")
+async def admin_login(body: AdminLoginBody, response: Response):
     secret = _session_secret()
-    if not configured_password or not secret:
+    stored_hash = await _admin_password_hash()
+    if not stored_hash or not secret:
         raise HTTPException(status_code=503, detail="A autenticação administrativa ainda não foi configurada.")
-    if body.email.lower() != _ADMIN_EMAIL or not secrets.compare_digest(body.password, configured_password):
+    if body.email.lower() != _ADMIN_EMAIL or not _passwords.verify(body.password, stored_hash):
         raise HTTPException(status_code=401, detail="E-mail ou senha incorretos.")
     response.set_cookie(
         key=_ADMIN_COOKIE,
@@ -196,6 +232,69 @@ def admin_login(body: AdminLoginBody, response: Response):
         path="/",
     )
     return {"email": _ADMIN_EMAIL, "role": "admin"}
+
+
+@clerk_router.post("/admin-auth/password-reset/request")
+async def request_admin_password_reset(body: PasswordResetRequest, request: Request):
+    # Always return the same response to avoid revealing whether an address is registered.
+    if body.email.lower() == _ADMIN_EMAIL:
+        api_key = os.environ.get("RESEND_API_KEY", "")
+        if api_key:
+            token = secrets.token_urlsafe(32)
+            token_hash = hashlib.sha256(token.encode()).hexdigest()
+            expires_at = int(time.time()) + 30 * 60
+            await db["admin_password_resets"].delete_many({"email": _ADMIN_EMAIL})
+            await db["admin_password_resets"].insert_one({
+                "email": _ADMIN_EMAIL,
+                "token_hash": token_hash,
+                "expires_at": expires_at,
+                "used": False,
+            })
+            base_url = os.environ.get("APP_PUBLIC_URL", str(request.base_url).rstrip("/"))
+            reset_url = f"{base_url}/reset-password?token={token}"
+            async with httpx.AsyncClient(timeout=15) as client:
+                result = await client.post(
+                    "https://api.resend.com/emails",
+                    headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                    json={
+                        "from": os.environ.get("RESEND_FROM_EMAIL", "AVKI <onboarding@resend.dev>"),
+                        "to": [_ADMIN_EMAIL],
+                        "subject": "Recuperação de senha do AVKI",
+                        "html": (
+                            "<p>Recebemos uma solicitação para redefinir a senha administrativa do AVKI.</p>"
+                            f'<p><a href="{reset_url}">Criar uma nova senha</a></p>'
+                            "<p>Este link expira em 30 minutos e só pode ser usado uma vez. "
+                            "Se você não solicitou, ignore esta mensagem.</p>"
+                        ),
+                    },
+                )
+            if result.is_error:
+                await db["admin_password_resets"].delete_many({"email": _ADMIN_EMAIL})
+                raise HTTPException(status_code=502, detail="Não foi possível enviar o e-mail de recuperação.")
+    return {"message": "Se o endereço estiver autorizado, você receberá instruções por e-mail."}
+
+
+@clerk_router.post("/admin-auth/password-reset/confirm")
+async def confirm_admin_password_reset(body: PasswordResetComplete):
+    if len(body.password) < 12:
+        raise HTTPException(status_code=400, detail="A nova senha deve ter pelo menos 12 caracteres.")
+    token_hash = hashlib.sha256(body.token.encode()).hexdigest()
+    reset = await db["admin_password_resets"].find_one({
+        "email": _ADMIN_EMAIL,
+        "token_hash": token_hash,
+        "used": False,
+        "expires_at": {"$gt": int(time.time())},
+    })
+    if not reset:
+        raise HTTPException(status_code=400, detail="Link inválido ou expirado. Solicite outro.")
+    await db["admin_auth"].update_one(
+        {"_id": "primary"},
+        {"$set": {"password_hash": _passwords.hash(body.password), "updated_at": int(time.time())}},
+        upsert=True,
+    )
+    await db["admin_password_resets"].update_one({"_id": reset["_id"]}, {"$set": {"used": True}})
+    await db["admin_password_resets"].delete_many({"email": _ADMIN_EMAIL, "used": {"$ne": True}})
+    return {"message": "Senha atualizada. Você já pode entrar no painel."}
 
 
 @clerk_router.post("/admin-auth/logout")
