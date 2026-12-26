@@ -22,7 +22,11 @@ class SiteSettings(BaseModel):
     email: str = "contato@ebookparatodafamilia.com.br"
     instagram: str = ""
     spreadsheet_url: str = ""
-    videos: list[VideoItem] = []
+    videos: list[VideoItem] = Field(default_factory=list)
+    # Flexible page builder content, branding and theme are managed by the admin editor.
+    site_content: dict[str, dict] = Field(default_factory=dict)
+    site_brand: dict[str, str] = Field(default_factory=dict)
+    site_theme: dict[str, str] = Field(default_factory=dict)
 
 
 class SettingsUpdate(BaseModel):
@@ -33,6 +37,9 @@ class SettingsUpdate(BaseModel):
     instagram: str | None = None
     spreadsheet_url: str | None = None
     videos: list[VideoItem] | None = None
+    site_content: dict[str, dict] | None = None
+    site_brand: dict[str, str] | None = None
+    site_theme: dict[str, str] | None = None
 
 
 class Testimonial(BaseModel):
