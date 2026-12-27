@@ -21,7 +21,7 @@ Branch reviewed: `feature/neon-postgres-migration`
 Mailchimp and Notion operations are external provider calls and should remain unchanged. The settings/catalog data access should be routed through shared repository interfaces rather than duplicating database-specific code in the integration router.
 
 ### Startup and status endpoints
-`backend/server.py` imports the Mongo client and runs `ensure_indexes()` during lifespan startup; shutdown closes the Mongo client. The `/api/status` endpoints still write/read MongoDB. PostgreSQL engine lifecycle is not currently connected to FastAPI lifespan. Before any database switch, add a controlled startup health check and shutdown disposal for the Neon engine, while retaining Mongo during transition.
+`backend/server.py` imports the Mongo client and runs `ensure_indexes()` during lifespan startup; shutdown closes the Mongo client. The `/api/status` endpoints still write/read MongoDB. The FastAPI lifespan now checks Neon connectivity when `AVKI_DB_BACKEND=postgres` and disposes the engine on shutdown. Mongo index initialization/client shutdown remain in place during the staged transition. Before any database switch, add a controlled startup health check and shutdown disposal for the Neon engine, while retaining Mongo during transition.
 
 ### Authentication and roles
 `backend/lib/roles.py` provisions Clerk users, determines the first admin from verified `ADMIN_EMAIL`, and scopes user records by live/preview environment. It uses MongoDB for lookups and writes. Do not migrate `users` or change the auth flow in isolation; a complete adapter must preserve provisioning, environment isolation, and admin-role behavior.
