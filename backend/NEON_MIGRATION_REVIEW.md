@@ -6,7 +6,7 @@ Branch reviewed: `feature/neon-postgres-migration`
 
 - MongoDB remains the live source of truth.
 - `AVKI_DB_BACKEND` defaults to `mongo`; do not change it before data copy and reconciliation.
-- The Neon development branch is a schema target only; its tables are not populated from MongoDB.
+- The isolated Neon development branch contains the initial schema/tables; no MongoDB data copy or reconciliation has been run.
 - Authentication and role checks must remain on MongoDB for now.
 - Do not change production or merge this branch as part of this review.
 
