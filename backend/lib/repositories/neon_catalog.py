@@ -1,7 +1,7 @@
 """PostgreSQL repository for the AVKI ebook catalog.
 
-Not wired into HTTP routes yet: Mongo remains the live source of truth
-until a data copy and route contract tests are completed.
+Used by feature-flagged HTTP routes. Mongo remains the live source of truth
+until a data copy, reconciliation, and end-to-end route tests are completed.
 """
 from __future__ import annotations
 
