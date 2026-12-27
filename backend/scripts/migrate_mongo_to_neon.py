@@ -77,14 +77,15 @@ async def run(apply: bool) -> int:
         async with Session() as session:
             target_ebooks = int((await session.execute(select(func.count()).select_from(EbookRow))).scalar_one())
             target_settings = int((await session.execute(select(func.count()).select_from(SiteSettingsRow))).scalar_one())
-            print("MODO:", "APLICAR" if apply else "SIMULAÇÃO (nenhuma gravação)")
-            print(f"E-books na origem: {len(ebook_rows)} | linhas atuais no Neon: {target_ebooks}")
-            print(f"Configuração na origem: {'1 (documento)' if settings_doc else 'padrão (documento ausente)'} | linhas atuais no Neon: {target_settings}")
-            print("Estratégia: inserir somente IDs ainda inexistentes; nunca sobrescrever dados no Neon.")
-            if not apply:
-                print("Simulação concluída. Revise os totais e faça backup antes de executar com --apply.")
-                return 0
+        print("MODO:", "APLICAR" if apply else "SIMULAÇÃO (nenhuma gravação)")
+        print(f"E-books na origem: {len(ebook_rows)} | linhas atuais no Neon: {target_ebooks}")
+        print(f"Configuração na origem: {'1 (documento)' if settings_doc else 'padrão (documento ausente)'} | linhas atuais no Neon: {target_settings}")
+        print("Estratégia: inserir somente IDs ainda inexistentes; nunca sobrescrever dados no Neon.")
+        if not apply:
+            print("Simulação concluída. Revise os totais e faça backup antes de executar com --apply.")
+            return 0
 
+        async with Session() as session:
             async with session.begin():
                 if ebook_rows:
                     stmt = insert(EbookRow).values(ebook_rows).on_conflict_do_nothing(index_elements=["id"])
