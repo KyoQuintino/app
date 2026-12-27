@@ -5,7 +5,7 @@
 - Projeto Neon: `avki`, branch `production` existente.
 - Esta branch Git é isolada: `feature/neon-postgres-migration`.
 - O MongoDB continua sendo a fonte de verdade até a migração de dados e a validação ponta a ponta.
-- Nenhuma tabela foi criada no Neon e nenhuma variável de produção foi alterada nesta etapa.
+- O schema e as tabelas de desenvolvimento foram criados apenas na branch Neon `avki-migration-dev`; nenhuma variável de produção foi alterada.
 - Não migrar nem substituir o provedor de identidade atual como parte da migração do banco.
 
 ## Inventário observado no código
