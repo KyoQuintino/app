@@ -14,6 +14,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, EmailStr, Field
 
 from lib.db import db
+from lib.postgres import SessionLocal
+from lib.repositories.neon_catalog import create_ebook, get_ebook, list_ebooks, update_ebook
+from lib.repositories.neon_settings import get_settings
 from lib.providers import call_provider
 from lib.roles import require_role
 from models.ebook import Ebook
@@ -63,6 +66,10 @@ class SheetSyncIn(BaseModel):
     mode: str = Field(pattern="^(import|export)$")
 
 
+def _use_postgres() -> bool:
+    return os.environ.get("AVKI_DB_BACKEND", "mongo").lower() == "postgres"
+
+
 def _sheet_id(url: str) -> str | None:
     m = re.search(r"/spreadsheets/d/([a-zA-Z0-9_-]+)", url or "")
     if m:
@@ -87,13 +94,23 @@ async def sync_sheet(body: SheetSyncIn, admin: dict = Depends(require_role("admi
     if not connection:
         raise HTTPException(status_code=503, detail="Google Sheets não está conectado")
 
-    settings_doc = await db.settings.find_one({"id": "site"}, {"_id": 0})
+    if _use_postgres():
+        if SessionLocal is None:
+            raise HTTPException(status_code=503, detail="Banco PostgreSQL não está configurado")
+        async with SessionLocal() as session:
+            settings_doc = await get_settings(session)
+    else:
+        settings_doc = await db.settings.find_one({"id": "site"}, {"_id": 0})
     sheet_id = _sheet_id((settings_doc or {}).get("spreadsheet_url", ""))
     if not sheet_id:
         raise HTTPException(status_code=400, detail="Configure o link da planilha em Configurações primeiro")
 
     if body.mode == "export":
-        ebooks = await db.ebooks.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
+        if _use_postgres():
+            async with SessionLocal() as session:
+                ebooks = await list_ebooks(session, limit=500)
+        else:
+            ebooks = await db.ebooks.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
         values = [SHEET_COLUMNS]
         for e in ebooks:
             values.append([
@@ -158,19 +175,34 @@ async def sync_sheet(body: SheetSyncIn, admin: dict = Depends(require_role("admi
             "synopsis": g("sinopse"),
             "description": g("descricao"),
         }
-        doc = None
-        existing_id = g("id")
-        if existing_id:
-            doc = await db.ebooks.find_one({"id": existing_id}, {"_id": 0})
-        if not doc:
-            doc = await db.ebooks.find_one({"title": title}, {"_id": 0})
-        if doc:
-            await db.ebooks.update_one({"id": doc["id"]}, {"$set": changes})
-            atualizados += 1
+        if _use_postgres():
+            async with SessionLocal() as session:
+                async with session.begin():
+                    doc = await get_ebook(session, g("id")) if g("id") else None
+                    if not doc:
+                        matches = await list_ebooks(session, query=title, limit=500)
+                        doc = next((item for item in matches if item.get("title") == title), None)
+                    if doc:
+                        await update_ebook(session, doc["id"], changes)
+                        atualizados += 1
+                    else:
+                        obj = Ebook(**changes)
+                        await create_ebook(session, obj.model_dump())
+                        criados += 1
         else:
-            obj = Ebook(**changes)
-            await db.ebooks.insert_one(obj.model_dump())
-            criados += 1
+            doc = None
+            existing_id = g("id")
+            if existing_id:
+                doc = await db.ebooks.find_one({"id": existing_id}, {"_id": 0})
+            if not doc:
+                doc = await db.ebooks.find_one({"title": title}, {"_id": 0})
+            if doc:
+                await db.ebooks.update_one({"id": doc["id"]}, {"$set": changes})
+                atualizados += 1
+            else:
+                obj = Ebook(**changes)
+                await db.ebooks.insert_one(obj.model_dump())
+                criados += 1
     return {"mode": "import", "criados": criados, "atualizados": atualizados}
 
 
