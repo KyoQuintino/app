@@ -36,7 +36,7 @@
 
 1. Criar schema SQLAlchemy/Alembic em branch de desenvolvimento e testar contra branch Neon isolada, não contra `production`.
 2. Implementar repositórios PostgreSQL por recurso e migrar cada router com testes de contrato, sem remover o adaptador Mongo durante a transição.
-3. Criar exportador Mongo somente leitura e importador idempotente, preservando IDs, contagens e timestamps.
+3. Implementar exportador Mongo somente leitura e importador idempotente, preservando IDs, contagens e timestamps. Ainda não há cópia de dados executada nem reconciliação.
 4. Comparar contagens por coleção, IDs, campos obrigatórios, totais e amostras de documentos; registrar relatório sem dados pessoais.
 5. Rodar testes de autenticação administrativa, reset, catálogo, editor do site, contato, depoimentos, histórico do assistente, permissões e integrações.
 6. Configurar `DATABASE_URL` (pooler) para tráfego da aplicação e URL direta separada para Alembic/migrações. Armazenar ambas apenas nos ambientes secretos da Vercel.
