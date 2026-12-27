@@ -47,7 +47,6 @@ def normalize_settings(document: dict[str, Any] | None) -> dict[str, Any]:
     source = {key: value for key, value in (document or {}).items() if key != "_id"}
     settings = SiteSettings.model_validate(source)
     data = settings.model_dump(mode="json")
-    # JSON values are persisted as JSONB; ordinary scalar fields remain typed.
     data["videos"] = data["videos"]
     return data
 
@@ -55,11 +54,16 @@ def normalize_settings(document: dict[str, Any] | None) -> dict[str, Any]:
 async def run(apply: bool) -> int:
     mongo_url = os.getenv("MONGO_URL")
     db_name = os.getenv("DB_NAME")
-    database_url = os.getenv("DATABASE_URL")
+    # Prefer the isolated migration secret; keep DATABASE_URL as a backwards-
+    # compatible fallback for controlled local runs.
+    database_url = os.getenv("NEON_MIGRATION_DATABASE_URL") or os.getenv("DATABASE_URL")
     if not mongo_url or not db_name:
         raise RuntimeError("Configure MONGO_URL e DB_NAME no ambiente seguro.")
     if not database_url:
-        raise RuntimeError("Configure DATABASE_URL do Neon no ambiente seguro.")
+        raise RuntimeError(
+            "Configure NEON_MIGRATION_DATABASE_URL com a conexão da branch "
+            "avki-migration-dev no ambiente seguro."
+        )
     if database_url.startswith("postgres://"):
         database_url = database_url.replace("postgres://", "postgresql+asyncpg://", 1)
     elif database_url.startswith("postgresql://"):
