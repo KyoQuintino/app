@@ -17,6 +17,7 @@ load_dotenv(ROOT_DIR / '.env')
 
 # MongoDB connection
 from lib.db import client, db, ensure_indexes
+from lib.postgres import check_postgres_connection, close_postgres, engine as postgres_engine
 
 try:  # launched as `backend.server` (the default)
     from backend.clerk_auth import clerk_router
@@ -29,12 +30,21 @@ from routers import admin, assistant, contact, ebooks, integrations, site_settin
 # Startup runs before the yield, shutdown after it. Add your own setup/teardown here.
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
-    yield
-    app.state.index_task.cancel()  # stop a build still running before its client closes
-    with suppress(asyncio.CancelledError):
-        await app.state.index_task
-    client.close()
+    use_postgres = os.environ.get("AVKI_DB_BACKEND", "mongo").lower() == "postgres"
+    if use_postgres:
+        if postgres_engine is None:
+            raise RuntimeError("AVKI_DB_BACKEND=postgres exige DATABASE_URL configurada")
+        # Fail fast in Preview if Neon is unreachable; never silently fall back to Mongo.
+        await check_postgres_connection()
+    app.state.index_task = asyncio.create_task(ensure_indexes())  # Mongo remains available during staged migration
+    try:
+        yield
+    finally:
+        app.state.index_task.cancel()
+        with suppress(asyncio.CancelledError):
+            await app.state.index_task
+        client.close()
+        await close_postgres()
 
 
 # Create the main app without a prefix
