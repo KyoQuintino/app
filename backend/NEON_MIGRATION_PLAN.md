@@ -45,7 +45,9 @@
 
 ## Critérios de aceite
 
-- Build frontend e verificação de tipos sem erros.
+- CI backend atual: compilação Python e testes de contratos dos modelos/repositórios aprovados na execução #103. Build frontend e testes ponta a ponta ainda pendentes.
+- As rotas de catálogo, configurações, contato, depoimentos, dashboard, histórico do assistente e sincronização Sheets possuem caminhos condicionais para Neon; Mongo permanece como padrão.
+- O lifespan FastAPI verifica Neon quando o modo PostgreSQL é explicitamente ativado e encerra o engine no shutdown.
 - Backend importa e inicia com PostgreSQL sem depender de Mongo para rotas migradas.
 - Testes de CRUD, filtros, paginação/ordenação, contadores e operações atômicas aprovados.
 - Testes de autenticação e autorização aprovados.
