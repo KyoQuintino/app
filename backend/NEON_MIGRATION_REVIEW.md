@@ -16,10 +16,7 @@ Branch reviewed: `feature/neon-postgres-migration`
 `backend/routers/assistant.py` reads the ebook catalog from `db.ebooks`, reads chat history from `db.chat_sessions`, and appends turns with MongoDB's `$push`/upsert behavior. The Neon schema has a `chat_sessions` JSONB table, but there is no repository adapter or route-level Neon path. The current assistant history endpoint also returns only the latest 40 messages. Preserve that response contract and timestamp serialization when implementing the adapter.
 
 ### Integrations
-`backend/routers/integrations.py` uses:
-- `db.settings` to retrieve the configured spreadsheet URL;
-- `db.ebooks` to export the catalog;
-- `db.ebooks` for row matching and insert/update during spreadsheet import.
+`backend/routers/integrations.py` now has a feature-flagged Neon path for spreadsheet settings/catalog reads and imports/exports. Mongo remains the default. Mailchimp and Notion provider calls remain unchanged. Review the row-by-row import transaction behavior and test with a disposable dataset before using it in Preview.
 
 Mailchimp and Notion operations are external provider calls and should remain unchanged. The settings/catalog data access should be routed through shared repository interfaces rather than duplicating database-specific code in the integration router.
 
