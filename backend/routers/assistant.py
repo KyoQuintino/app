@@ -12,6 +12,8 @@ from fastapi.responses import StreamingResponse
 from litellm import acompletion
 
 from lib.db import db
+from lib.postgres import SessionLocal
+from lib.repositories.neon_chat import append_turn, get_history
 from models.ebook import ebook_from_doc
 from models.site import ChatIn
 
@@ -94,8 +96,19 @@ def _recommend(docs: list[dict], text: str, reply: str) -> list[dict]:
     return top
 
 
+def _use_postgres() -> bool:
+    return os.getenv("AVKI_DB_BACKEND", "mongo").strip().lower() == "postgres"
+
+
 async def _save_turn(session_id: str, user_message: str, reply: str) -> None:
     now = datetime.now(timezone.utc)
+    if _use_postgres():
+        if SessionLocal is None:
+            raise RuntimeError("DATABASE_URL não está configurada para o histórico do assistente")
+        async with SessionLocal() as session:
+            async with session.begin():
+                await append_turn(session, session_id, user_message, reply, now)
+        return
     await db.chat_sessions.update_one(
         {"id": session_id},
         {
@@ -116,8 +129,14 @@ async def _save_turn(session_id: str, user_message: str, reply: str) -> None:
 
 @router.get("/assistant/history/{session_id}")
 async def assistant_history(session_id: str):
-    doc = await db.chat_sessions.find_one({"id": session_id}, {"_id": 0, "messages": 1})
-    messages = (doc or {}).get("messages", [])[-40:]
+    if _use_postgres():
+        if SessionLocal is None:
+            raise RuntimeError("DATABASE_URL não está configurada para o histórico do assistente")
+        async with SessionLocal() as session:
+            messages = await get_history(session, session_id, limit=40)
+    else:
+        doc = await db.chat_sessions.find_one({"id": session_id}, {"_id": 0, "messages": 1})
+        messages = (doc or {}).get("messages", [])[-40:]
     for m in messages:
         ts = m.get("ts")
         if isinstance(ts, datetime):
