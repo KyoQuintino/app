@@ -16,18 +16,25 @@ from sqlalchemy.ext.asyncio import create_async_engine
 load_dotenv()
 
 
+def _clean_database_url(value: str) -> str:
+    return value.strip().strip("\"'")
+
+
 def _normalize_async_url(value: str) -> str:
+    value = _clean_database_url(value)
     if value.startswith("postgres://"):
         return value.replace("postgres://", "postgresql+asyncpg://", 1)
     if value.startswith("postgresql://"):
         return value.replace("postgresql://", "postgresql+asyncpg://", 1)
+    if value.startswith("postgresql+"):
+        return "postgresql+asyncpg://" + value.split("://", 1)[1]
     return value
 
 
 async def main() -> int:
     mongo_url = os.getenv("MONGO_URL")
     db_name = os.getenv("DB_NAME")
-    neon_url = os.getenv("NEON_MIGRATION_DATABASE_URL")
+    neon_url = _clean_database_url(os.getenv("NEON_MIGRATION_DATABASE_URL") or "")
     missing = [
         name for name, value in (
             ("MONGO_URL", mongo_url),
@@ -41,7 +48,10 @@ async def main() -> int:
         return 2
 
     parsed = urlparse(neon_url)
-    if parsed.scheme not in {"postgres", "postgresql", "postgresql+asyncpg"} or not parsed.hostname:
+    if (
+        parsed.scheme not in {"postgres", "postgresql", "postgresql+asyncpg"}
+        and not parsed.scheme.startswith("postgresql+")
+    ) or not parsed.hostname:
         print("PREFLIGHT: BLOQUEADO")
         print("NEON_MIGRATION_DATABASE_URL não parece ser uma URL PostgreSQL válida.")
         return 2
